@@ -1,0 +1,30 @@
+.placeholder {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: calc(var(--safe-top) + var(--space-40)) var(--space-16)
+    calc(var(--safe-bottom) + var(--space-24));
+}
+
+.placeholder__title {
+  font: var(--type-t2);
+  letter-spacing: var(--track-t2);
+}
+
+.placeholder__text {
+  color: var(--ink-2);
+}
+
+.placeholder__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.placeholder__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-16);
+  object-fit: cover;
+}

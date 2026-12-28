@@ -1,0 +1,78 @@
+/* Adventur design tokens (Round 11). Components use these and nothing else. */
+:root {
+  /* Colour */
+  --ink: #0f0f0f;
+  --ink-2: #3d3d3d;
+  --grey: #76746f;
+  --yellow: #ffd60a;
+  --butter: #fff4c2;
+  --soft: #f3f1ec;
+  --mint: #e3f0e8;
+  --forest: #0f5c3a;
+  --white: #ffffff;
+  --dark-1: #1f1f1f;
+  --dark-2: #2a2a2a;
+  --dark-text: #a3a3a3;
+  --scrim: #7a776f;
+
+  /* Colours used in Figma but not listed in design-system.md */
+  --scrim-dark: #3a3a3a; /* behind sheets over dark screens */
+  --handle: #d6d3cc; /* bottom sheet grab handle */
+  --share-messages: #34c759;
+  --share-whatsapp: #25d366;
+  --share-mail: #3a82f7;
+  --share-more: #e2dfd8;
+  --canvas: #f7f6f2; /* desktop page behind the phone frame */
+
+  /* See-through colours */
+  --hairline: rgb(15 15 15 / 8%);
+  --glass-light: rgb(255 255 255 / 80%);
+  --glass-dark: rgb(15 15 15 / 35%);
+  --glass-filter: blur(20px) saturate(160%);
+
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-40: 40px;
+
+  /* Pill padding: the one exception to the spacing scale */
+  --pill-y: 6px;
+  --pill-x: 12px;
+
+  /* Radius */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-32: 32px;
+  --radius-40: 40px;
+  --radius-round: 50%;
+
+  /* Type: use as `font: var(--type-t2); letter-spacing: var(--track-t2);` */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+
+  --type-hero: 800 64px/60px var(--font-display);
+  --type-big: 700 44px/48px var(--font-display);
+  --type-t2: 700 28px/32px var(--font-display);
+  --type-t3: 700 22px/26px var(--font-display);
+  --type-headline: 600 17px/22px var(--font-text);
+  --type-callout: 400 15px/20px var(--font-text);
+  --type-label: 600 13px/16px var(--font-text);
+  --type-caption: 500 12px/16px var(--font-text);
+  --type-button: 700 17px/22px var(--font-display);
+
+  --track-hero: -0.04em;
+  --track-big: -0.03em;
+  --track-t2: -0.02em;
+  --track-t3: -0.01em;
+  --track-headline: -0.01em;
+
+  /* Phone */
+  --phone-width: 393px;
+  --phone-height: 852px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env*
+
+# Private working notes: kept locally, not published
+CLAUDE.md
+README-START-HERE.md
+docs/
+prompts/
+.claude/
