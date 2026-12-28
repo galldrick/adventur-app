@@ -23,5 +23,7 @@
 }
 
 .rising-sheet .heading__overline { margin-bottom: var(--space-4); }
+.rising-sheet .heading__text { margin-top: var(--space-4); }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
 
 .rising-sheet--flat { border-radius: 0; }

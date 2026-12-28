@@ -11,7 +11,11 @@
   gap: var(--space-16);
 }
 
-.timeline__item:last-child { min-height: 36px; }
+.timeline--compact .timeline__item { min-height: 48px; }
+.timeline--airy .timeline__text { gap: var(--space-4); }
+.timeline__progress { width: 200px; }
+
+.timeline .timeline__item:last-child { min-height: 36px; }
 
 .timeline__item:not(:last-child)::before {
   position: absolute;

@@ -14,12 +14,11 @@ import { booking, deadline } from '../../data/booking'
 import { experiences } from '../../data/experiences'
 import { bookedHonour, groupPayments, pounds } from '../../state/derived'
 import { usePrototype } from '../../state/PrototypeProvider'
-import { NotBuiltYet } from '../NotBuiltYet'
+import { GuestBooking } from '../guest/GuestBooking'
 import './Organiser.css'
 
 export function BookingDetail() {
-  // The guest's version is Phase 6
-  return usePrototype().state.role === 'guest' ? <NotBuiltYet /> : <OrganiserDetail />
+  return usePrototype().state.role === 'guest' ? <GuestBooking /> : <OrganiserDetail />
 }
 
 /** Changing or cancelling a booking isn't designed, so it isn't here. */

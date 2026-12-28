@@ -26,6 +26,12 @@ import { InviteCode } from './screens/first-open/InviteCode'
 import { NotificationsPermission } from './screens/first-open/NotificationsPermission'
 import { SignIn } from './screens/first-open/SignIn'
 import { Welcome } from './screens/first-open/Welcome'
+import { EmailUpdates } from './screens/guest/EmailUpdates'
+import { GuestPreview } from './screens/guest/GuestPreview'
+import { PaySheet } from './screens/guest/PaySheet'
+import { WebJoin } from './screens/guest/WebJoin'
+import { WebPaid } from './screens/guest/WebPaid'
+import { YoureIn } from './screens/guest/YoureIn'
 import { NotBuiltYet } from './screens/NotBuiltYet'
 import { AddGroup } from './screens/organiser/AddGroup'
 import { BookingDetail } from './screens/organiser/BookingDetail'
@@ -83,6 +89,14 @@ export function App() {
             <Route path="/booking/:id/deadline" element={<Deadline />} />
             <Route path="/booking/:id/get-ready" element={<GetReady />} />
             <Route path="/inbox" element={<Inbox />} />
+
+            <Route path="/j/:code" element={<WebJoin />} />
+            <Route path="/j/:code/pay" element={<PaySheet web />} />
+            <Route path="/j/:code/paid" element={<WebPaid />} />
+            <Route path="/join/:code" element={<GuestPreview />} />
+            <Route path="/join/:code/pay" element={<PaySheet />} />
+            <Route path="/join/:code/done" element={<YoureIn />} />
+            <Route path="/join/:code/email" element={<EmailUpdates />} />
 
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/proto" element={<PrototypeMenu />} />

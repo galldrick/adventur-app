@@ -13,13 +13,15 @@ import { booking, otherBookings } from '../../data/booking'
 import { experiences } from '../../data/experiences'
 import { groupPayments } from '../../state/derived'
 import { usePrototype } from '../../state/PrototypeProvider'
+import { GuestBefore } from '../guest/GuestBefore'
 import { NotBuiltYet } from '../NotBuiltYet'
 
 export function Bookings() {
   const { state } = usePrototype()
   const [params, setParams] = useSearchParams()
-  // The guest's version is Phase 6, and past bookings are Phase 8
-  if (state.role === 'guest' || params.get('tab') === 'past') return <NotBuiltYet />
+  // Past bookings are Phase 8
+  if (params.get('tab') === 'past') return <NotBuiltYet />
+  if (state.role === 'guest' && state.guest.paid) return <GuestBefore />
   const hasBooking = state.role === 'organiser' && state.signedIn && state.bookingMade
   return (
     <Screen tab="Bookings">

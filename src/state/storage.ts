@@ -1,7 +1,7 @@
 import { initialState, type PrototypeState } from './prototype'
 
 // Change the number whenever PrototypeState changes shape, so old saves are ignored
-const KEY = 'adventur-prototype-3'
+const KEY = 'adventur-prototype-4'
 
 export function load(): PrototypeState {
   try {

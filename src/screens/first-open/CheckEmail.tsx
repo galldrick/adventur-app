@@ -10,6 +10,7 @@ import { Heading, Screen } from '../../components/Screen'
 import { Note, TextButton } from '../../components/Tiles'
 import { TopNav } from '../../components/TopNav'
 import { useGoBack } from '../../components/useGoBack'
+import { emailOf } from '../../state/derived'
 import { usePrototype } from '../../state/PrototypeProvider'
 import { useSignIn } from '../../state/useSignIn'
 
@@ -51,7 +52,7 @@ export function CheckEmail() {
         <CollageItem x={124.9} y={26.2} tilt={8}><Logo size={96} /></CollageItem>
         <CollageItem x={210} y={100}><Pill variant="mint" icon="check">Code sent</Pill></CollageItem>
       </Collage>
-      <Heading title="Check your email" text={`We sent a 6-digit code to ${state.email}`} />
+      <Heading title="Check your email" text={`We sent a 6-digit code to ${emailOf(state)}`} />
       <CodeInput kind="digits" label="6-digit code" value={code} onChange={setCode} inputRef={input} />
       <Note icon="clock" strong>
         {seconds > 0

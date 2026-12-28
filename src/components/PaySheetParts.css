@@ -1,0 +1,47 @@
+.card-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12) var(--space-16) var(--fine-12) var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.card-choice__card {
+  width: 48px;
+  height: 32px;
+  border-radius: var(--fine-6);
+  background: var(--ink);
+}
+
+.card-choice__text { display: flex; flex: 1; flex-direction: column; }
+.card-choice__sub,
+.card-choice > svg,
+.pay-total__item { color: var(--grey); }
+
+.pay-total { display: flex; flex-direction: column; gap: var(--space-8); }
+.pay-total__line { display: flex; justify-content: space-between; }
+
+.double-click {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-16);
+  color: var(--ink-2);
+}
+
+.double-click__side-button {
+  width: 6px;
+  height: 48px;
+  border-radius: var(--radius-bar);
+  background: var(--ink);
+  animation: side-button 1400ms var(--ease) infinite;
+}
+
+.double-click[aria-busy='true'] { opacity: 0.4; }
+
+@keyframes side-button {
+  0%, 30%, 60%, 100% { transform: none; }
+  15%, 45% { transform: scaleY(0.8); }
+}

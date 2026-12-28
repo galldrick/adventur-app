@@ -17,7 +17,7 @@ export function ShareInvite() {
 
   // Copies this prototype's own join page, because adventur.app isn't ours to send people to
   const copy = () => {
-    const link = `${window.location.origin}${import.meta.env.BASE_URL}#/join/${booking.invitePath}`
+    const link = `${window.location.origin}${import.meta.env.BASE_URL}#/j/${booking.invitePath}`
     navigator.clipboard?.writeText(link).then(() => setCopied(true), () => {})
   }
 

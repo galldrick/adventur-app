@@ -1,3 +1,4 @@
+import type { PhotoName } from '../components/images'
 import type { PersonId } from './people'
 
 export const booking = {
@@ -28,6 +29,9 @@ export const unpaid: { atEight: PersonId[]; nearDeadline: PersonId[] } = {
   atEight: ['ben', 'mia', 'sam'],
   nearDeadline: ['ben', 'sam'],
 }
+
+/** The friends shown to a guest. Everyone else is a number. */
+export const guestPhotos: PhotoName[] = ['run', 'flash', 'champ']
 
 export const otherBookings = {
   invited: { name: 'Pub Golf', sub: 'Priya’s booking · Sat 3 Apr', photo: 'chips' },

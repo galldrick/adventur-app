@@ -1,0 +1,17 @@
+.web-paid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--space-40) * 2 + var(--space-24) + var(--space-4));
+}
+
+.web-paid__text { margin-top: calc(var(--space-24) + var(--fine-10)); text-align: center; }
+.web-paid__text > p { margin-top: var(--space-8); color: var(--ink-2); }
+
+.web-paid__cards {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: calc(var(--space-40) + var(--space-4));
+  margin-top: calc(var(--space-40) + var(--space-4));
+}

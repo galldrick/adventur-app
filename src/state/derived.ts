@@ -1,6 +1,7 @@
 import { promo } from '../data/booking'
 import { experiences, tiers } from '../data/experiences'
 import { scores } from '../data/game'
+import { people } from '../data/people'
 import type { ExperienceId } from '../data/experiences'
 import type { PrototypeState } from './prototype'
 
@@ -27,12 +28,25 @@ export function bookedHonour({ draft, surprise }: PrototypeState) {
 }
 
 /** Group payments on the example booking: 11 people pay £120 each. */
-export function groupPayments({ paid, role, guest }: PrototypeState) {
+export function groupPayments(state: PrototypeState) {
+  if (state.role === 'guest') return guestPayments(state)
+  return paymentsAt(state.paid)
+}
+
+/** What a guest sees: 8 paid before them, and they are the ninth. */
+export function guestPayments({ paid, guest }: PrototypeState) {
+  return paymentsAt(guest.paid ? Math.max(9, paid) : 8)
+}
+
+function paymentsAt(count: number) {
   const share = tiers.premium.price
   const of = 11
-  const count = role === 'guest' && guest.paid && paid === 8 ? 9 : paid
   return { count, of, collected: count * share, total: of * share }
 }
+
+/** Who is holding the phone when they sign up: guests are Sam, everyone else Alex. */
+export const me = ({ role }: PrototypeState) => (role === 'guest' ? people.sam : people.alex)
+export const emailOf = (state: PrototypeState) => state.email ?? me(state).email ?? ''
 
 export function currentScores({ game }: PrototypeState) {
   if (game.stage === 'finished') return scores.final

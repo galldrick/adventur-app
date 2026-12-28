@@ -9,7 +9,7 @@ import { Group, Heading, Screen } from '../../components/Screen'
 import { Segments } from '../../components/Segments'
 import { TopNav } from '../../components/TopNav'
 import { useGoBack } from '../../components/useGoBack'
-import { people } from '../../data/people'
+import { emailOf, me } from '../../state/derived'
 import { usePrototype } from '../../state/PrototypeProvider'
 import { useSignIn } from '../../state/useSignIn'
 import './FirstOpen.css'
@@ -18,13 +18,13 @@ export function CreateAccount() {
   const { state, update } = usePrototype()
   const { go } = useSignIn()
   const goBack = useGoBack()
-  const [name, setName] = useState(people.alex.name)
+  const [name, setName] = useState(me(state).name)
   const [password, setPassword] = useState('••••••••••')
   const [photo, setPhoto] = useState(false)
   // Figma shows the password field as the one being filled in
   const [touched, setTouched] = useState(false)
   const strength = Math.min(3, Math.floor(password.length / 3))
-  const ready = name.trim() && state.email.includes('@') && password
+  const ready = name.trim() && emailOf(state).includes('@') && password
 
   return (
     <Screen
@@ -42,7 +42,7 @@ export function CreateAccount() {
       <ListRow
         surface="butter"
         leading={photo
-          ? <Avatar photo={people.alex.photo} size={64} />
+          ? <Avatar photo={me(state).photo} size={64} />
           : <IconTile icon="camera" size={64} shape="round" />}
         title="Add a photo"
         sub="Friends recognise the invite faster"
@@ -54,7 +54,7 @@ export function CreateAccount() {
           <Field
             label="Email"
             type="email"
-            value={state.email}
+            value={emailOf(state)}
             autoComplete="off"
             onChange={(e) => update({ email: e.target.value })}
           />

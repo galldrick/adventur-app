@@ -24,6 +24,11 @@ export function PhotoHeader({ photo, height, flat, buttons, children }: {
   )
 }
 
+/** A heading in the sheet with something on its right. */
+export function SheetTop({ aside, children }: { aside: ReactNode; children: ReactNode }) {
+  return <div className="sheet-top">{children}{aside}</div>
+}
+
 /** The white content area below a PhotoHeader. */
 export function RisingSheet({ flat, children }: { flat?: boolean; children: ReactNode }) {
   return <div className={cx('rising-sheet', flat && 'rising-sheet--flat')}>{children}</div>

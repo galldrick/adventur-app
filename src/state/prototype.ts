@@ -26,7 +26,8 @@ export type PrototypeState = {
   paymentFails: boolean
 
   // Set by the tester as they go
-  email: string
+  /** Empty until the tester types one. */
+  email: string | null
   saved: ExperienceId[]
   filters: Filters
   match: { size: '4–6' | '7–15' | '16+'; budget: number; kinds: MatchKind[] }
@@ -58,7 +59,7 @@ export const initialState: PrototypeState = {
   gameDay: false,
   bookingMade: true,
   paymentFails: false,
-  email: 'alex@example.com',
+  email: null,
   saved: ['budget-vs-luxury', 'pub-golf', 'mystery-day'],
   filters: startingFilters,
   match: { size: '7–15', budget: 80, kinds: ['night', 'competitive'] },

@@ -12,6 +12,8 @@ type Props = {
   label?: string
   /** `dark` is the floating version used over the live game. */
   tone?: 'light' | 'dark'
+  /** Sits 8 in from the edges with no handle, like Apple Pay. */
+  floating?: boolean
   /** 24 instead of 32 below the buttons. */
   tight?: boolean
   /** Puts a close cross next to the title. */
@@ -21,7 +23,7 @@ type Props = {
 }
 
 /** Slides up over the whole phone. Tap outside it, or press Escape, to close. */
-export function BottomSheet({ title, label, tone = 'light', tight, closeButton, onClose, children }: Props) {
+export function BottomSheet({ title, label, tone = 'light', floating, tight, closeButton, onClose, children }: Props) {
   const overlay = useContext(OverlayContext)
   const sheet = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
@@ -44,8 +46,8 @@ export function BottomSheet({ title, label, tone = 'light', tight, closeButton, 
     <div className={cx('sheet-layer', tone === 'dark' && 'sheet-layer--dark')}>
       <div className="sheet-layer__scrim" onClick={onClose} />
       <StatusBar tone="light" overlay />
-      <div ref={sheet} className={cx('sheet', tight && 'sheet--tight')} role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
-        {tone === 'light' && <span className="sheet__handle" />}
+      <div ref={sheet} className={cx('sheet', tight && 'sheet--tight', floating && 'sheet--floating')} role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
+        {tone === 'light' && !floating && <span className="sheet__handle" />}
         {title && (
           <div className="sheet__title">
             <h2 className="type-t3">{title}</h2>
