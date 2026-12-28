@@ -31,9 +31,9 @@ export function CollagePhoto({ photo, width, height, faded, round, ...placed }: 
   )
 }
 
-export function Sticker({ small, children, ...placed }: Placed & { small?: boolean; children: ReactNode }) {
+export function Sticker({ small, large, children, ...placed }: Placed & { small?: boolean; large?: boolean; children: ReactNode }) {
   return (
-    <span className={cx('collage__item', 'sticker', small && 'sticker--small')} style={place(placed)}>
+    <span className={cx('collage__item', 'sticker', small && 'sticker--small', large && 'sticker--large')} style={place(placed)}>
       {children}
     </span>
   )

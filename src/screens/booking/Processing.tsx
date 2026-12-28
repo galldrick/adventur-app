@@ -25,14 +25,15 @@ export function Processing() {
         update({ paymentFails: false })
         navigate('/book/failed', { replace: true })
       } else if (done === 2) {
-        update({ bookingMade: true, role: 'organiser' })
+        // The booking then opens as drawn, a few days on: 8 paid, or everyone if it was paid in full
+        update({ bookingMade: true, role: 'organiser', paid: state.draft.pay === 'full' ? 11 : 8 })
         navigate('/book/done', { replace: true })
       } else {
         setDone(done + 1)
       }
     }, STEP_TIME)
     return () => clearTimeout(timer)
-  }, [declined, done, navigate, update])
+  }, [declined, done, navigate, state.draft.pay, update])
 
   return (
     <Screen calm>

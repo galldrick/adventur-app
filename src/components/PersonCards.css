@@ -1,0 +1,64 @@
+.person-card {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.person-card__text { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.person-card__email { color: var(--grey); }
+.person-card__tick { display: flex; margin-right: var(--space-4); }
+
+.person-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--butter);
+}
+
+.person-form .field { background: var(--white); }
+
+.honour-card {
+  display: flex;
+  min-height: 236px;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-24);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.honour-card__avatar {
+  position: relative;
+  display: flex;
+  width: 96px;
+  height: 96px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--dark-2);
+  color: var(--yellow);
+}
+
+.honour-card__camera {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.honour-card__name { min-height: 32px; }
+.honour-card__badge .pill { color: var(--yellow); }

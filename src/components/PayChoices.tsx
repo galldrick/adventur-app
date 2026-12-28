@@ -1,6 +1,6 @@
 import { Avatar } from './Avatar'
 import { cx } from './cx'
-import { CheckBadge, IconTile } from './IconTile'
+import { CheckBadge, EmptyMark, IconTile } from './IconTile'
 import type { PhotoName } from './images'
 import { ListRow } from './ListRow'
 import './PayChoices.css'
@@ -8,7 +8,7 @@ import './PayChoices.css'
 type Choice = { selected: boolean; onSelect: () => void }
 
 const Mark = ({ selected }: { selected: boolean }) =>
-  selected ? <CheckBadge /> : <span className="pay-mark" />
+  selected ? <CheckBadge /> : <EmptyMark />
 
 /** Everyone pays their own share, shown as one circle per person. */
 export function SplitChoice({ amount, photos, honour, note, selected, onSelect }: Choice & {

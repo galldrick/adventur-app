@@ -20,6 +20,12 @@ export function draftCosts({ draft }: PrototypeState) {
   return { share, payers, total, beforeCode, today }
 }
 
+/** Who the booked day is for, if anyone, and whether it's a secret. */
+export function bookedHonour({ draft, surprise }: PrototypeState) {
+  const name = draft.guestOfHonour ? draft.honourName.trim() : ''
+  return name ? { name, surprise } : undefined
+}
+
 /** Group payments on the example booking: 11 people pay £120 each. */
 export function groupPayments({ paid, role, guest }: PrototypeState) {
   const share = tiers.premium.price

@@ -1,0 +1,17 @@
+.notification-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12) var(--space-16) var(--fine-12) var(--fine-12);
+  border-radius: var(--radius-16);
+  color: var(--ink);
+  text-align: left;
+}
+
+.notification-row--soft { background: var(--soft); }
+.notification-row--butter { background: var(--butter); }
+
+.notification-row__text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: var(--fine-2); }
+.notification-row__sub { color: var(--ink-2); }
+.notification-row__time { color: var(--grey); }

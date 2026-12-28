@@ -17,12 +17,3 @@
 .split-choice__each,
 .split-choice__note { color: var(--ink-2); }
 .split-choice__people { display: flex; flex-wrap: wrap; gap: var(--fine-6); }
-
-/* The empty circle on whatever isn't picked */
-.pay-mark {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-  background: var(--white);
-}

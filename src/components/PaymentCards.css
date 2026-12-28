@@ -1,0 +1,33 @@
+.payments-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--ink);
+  color: var(--white);
+  text-align: left;
+}
+
+.payments-card__text { display: flex; flex: 1; flex-direction: column; gap: var(--fine-2); }
+.payments-card__caption { color: var(--dark-text); }
+.payments-card__sub { color: var(--yellow); }
+
+.payments-ring { display: flex; justify-content: center; padding: var(--fine-10) 0; }
+.payments-ring__total { color: var(--grey); }
+.payments-ring__count { color: var(--ink-2); }
+
+.paid-ring__count { font: var(--type-caption-strong); }
+
+.deadline-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  border-radius: var(--radius-24);
+  background: var(--butter);
+}
+
+.deadline-card__days { display: flex; align-items: baseline; gap: var(--space-8); }
+.deadline-card__text { color: var(--ink-2); }

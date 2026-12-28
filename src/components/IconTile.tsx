@@ -37,6 +37,9 @@ export function IconTile({
   )
 }
 
+/** The empty circle on whatever isn't picked or done. */
+export const EmptyMark = () => <span className="empty-mark" />
+
 /** The yellow tick shown on whatever is selected. */
 export function CheckBadge({ size = 24 }: { size?: 24 | 28 }) {
   return <IconTile icon="check" size={size} tone="yellow" shape="round" />

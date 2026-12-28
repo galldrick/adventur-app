@@ -72,6 +72,7 @@
   --type-label-soft: 500 13px/16px var(--font-text);
   --type-label: 600 13px/16px var(--font-text);
   --type-caption: 500 12px/16px var(--font-text);
+  --type-caption-strong: 600 12px/16px var(--font-text); /* the count inside a small ring */
   --type-button: 700 17px/22px var(--font-display);
   --type-micro: 600 11px/14px var(--font-text); /* "+4" in avatar stacks */
   --type-nav: 500 10px/12px var(--font-text);

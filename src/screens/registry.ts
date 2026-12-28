@@ -156,7 +156,7 @@ export const screens: ScreenEntry[] = [
   },
   {
     name: 'Add group', flow: 'D3a · Add your group (pay in full, over £X)', section: 'Organiser', phase: 5,
-    path: '/booking/budget-vs-luxury-13-mar/add-group',
+    path: '/booking/budget-vs-luxury-13-mar/add-group?name=Mia%20Lewis&email=mia@',
   },
   {
     name: 'Guest of honour', flow: 'D4a · Guest of honour', section: 'Organiser', phase: 5,

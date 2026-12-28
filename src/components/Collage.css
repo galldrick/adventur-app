@@ -25,6 +25,8 @@
   white-space: nowrap;
 }
 
+.sticker--large { font: var(--type-t3); letter-spacing: var(--track-t3); }
+
 .sticker--small {
   padding: var(--fine-6) var(--fine-12);
   border-radius: var(--radius-12);

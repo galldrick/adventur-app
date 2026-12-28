@@ -1,0 +1,8 @@
+.day-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--butter);
+}

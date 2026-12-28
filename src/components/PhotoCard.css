@@ -23,6 +23,8 @@
   pointer-events: none;
 }
 
+.photo-card__tag--right { right: var(--space-16); left: auto; }
+
 .photo-card__heart {
   position: absolute;
   top: var(--space-16);

@@ -27,6 +27,14 @@ import { NotificationsPermission } from './screens/first-open/NotificationsPermi
 import { SignIn } from './screens/first-open/SignIn'
 import { Welcome } from './screens/first-open/Welcome'
 import { NotBuiltYet } from './screens/NotBuiltYet'
+import { AddGroup } from './screens/organiser/AddGroup'
+import { BookingDetail } from './screens/organiser/BookingDetail'
+import { Bookings } from './screens/organiser/Bookings'
+import { Deadline } from './screens/organiser/Deadline'
+import { GetReady } from './screens/organiser/GetReady'
+import { GroupPayments } from './screens/organiser/GroupPayments'
+import { GuestOfHonour } from './screens/organiser/GuestOfHonour'
+import { Inbox } from './screens/organiser/Inbox'
 import { PrototypeMenu } from './screens/PrototypeMenu'
 import { PrototypeProvider } from './state/PrototypeProvider'
 
@@ -66,6 +74,15 @@ export function App() {
             <Route path="/book/failed" element={<PaymentFailed />} />
             <Route path="/book/done" element={<Booked />} />
             <Route path="/book/done/share" element={<ShareInvite />} />
+
+            <Route path="/bookings" element={<Bookings />} />
+            <Route path="/booking/:id" element={<BookingDetail />} />
+            <Route path="/booking/:id/payments" element={<GroupPayments />} />
+            <Route path="/booking/:id/add-group" element={<AddGroup />} />
+            <Route path="/booking/:id/guest-of-honour" element={<GuestOfHonour />} />
+            <Route path="/booking/:id/deadline" element={<Deadline />} />
+            <Route path="/booking/:id/get-ready" element={<GetReady />} />
+            <Route path="/inbox" element={<Inbox />} />
 
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/proto" element={<PrototypeMenu />} />

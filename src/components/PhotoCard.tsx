@@ -14,6 +14,8 @@ type Props = {
   aside?: ReactNode
   /** Top left, usually a Pill. */
   tag?: ReactNode
+  /** Top right, usually a Pill. */
+  cornerTag?: ReactNode
   /** Replaces the title strip with anything else. */
   info?: ReactNode
   saved?: boolean
@@ -22,7 +24,7 @@ type Props = {
 }
 
 export function PhotoCard({
-  photo, height = 232, title, sub, aside, tag, info, saved = false, onSave, onOpen,
+  photo, height = 232, title, sub, aside, tag, cornerTag, info, saved = false, onSave, onOpen,
 }: Props) {
   return (
     <div className="photo-card" style={{ height }}>
@@ -31,6 +33,7 @@ export function PhotoCard({
         <button type="button" className="photo-card__open" aria-label={title} onClick={onOpen} />
       )}
       {tag && <div className="photo-card__tag">{tag}</div>}
+      {cornerTag && <div className="photo-card__tag photo-card__tag--right">{cornerTag}</div>}
       {onSave && (
         <div className="photo-card__heart">
           <IconTile

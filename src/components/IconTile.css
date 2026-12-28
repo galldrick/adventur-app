@@ -9,6 +9,14 @@
   border-radius: var(--radius-8);
 }
 
+.empty-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--white);
+}
+
 .icon-tile--control { border-radius: var(--radius-12); }
 .icon-tile--round { border-radius: var(--radius-full); }
 

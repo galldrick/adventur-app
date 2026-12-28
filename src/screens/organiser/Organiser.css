@@ -1,0 +1,7 @@
+.who-row { display: flex; align-items: center; gap: var(--space-16); }
+.quiet-label { color: var(--ink-2); }
+.notification-list { display: flex; flex-direction: column; gap: var(--space-16); }
+.notification-list__title { color: var(--grey); }
+.added { display: flex; flex-direction: column; gap: var(--space-8); }
+.added__top { display: flex; align-items: flex-start; justify-content: space-between; }
+.people-list { display: flex; flex-direction: column; gap: var(--space-16); }
