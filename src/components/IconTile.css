@@ -28,4 +28,5 @@
 .icon-tile--yellow { background: var(--yellow); }
 .icon-tile--ink { background: var(--ink); color: var(--white); }
 .icon-tile--ink-yellow { background: var(--ink); color: var(--yellow); }
+.icon-tile--on-dark { background: var(--dark-2); color: var(--white); }
 .icon-tile--dark { background: var(--dark-2); color: var(--yellow); }

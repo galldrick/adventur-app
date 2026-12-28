@@ -11,6 +11,7 @@
 .stat-tile--yellow { background: var(--yellow); }
 .stat-tile--dark { background: var(--dark-1); color: var(--white); }
 .stat-tile__caption { color: var(--ink-2); }
+.stat-tile--quiet .stat-tile__caption { color: var(--grey); }
 
 /* Live scores: caption on top, bigger number */
 .stat-tile--score {

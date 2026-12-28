@@ -1,0 +1,184 @@
+.photo-backdrop { position: absolute; inset: 0; }
+.photo-backdrop > img { width: 100%; height: 100%; object-fit: cover; }
+
+.photo-backdrop::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+
+.photo-backdrop--soft::after { background: var(--photo-dim); }
+.photo-backdrop--strong::after { background: var(--photo-dim-strong); }
+
+.stage-panel,
+.camera__task { box-shadow: var(--glass-edge); }
+
+.stage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fine-12);
+  padding: var(--space-24) var(--space-16);
+  border-radius: var(--radius-32);
+}
+
+/* 74 between the card and the button area */
+.reveal {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: calc(var(--space-40) + var(--fine-10));
+}
+
+.reveal__badge {
+  position: absolute;
+  top: -84px;
+  left: var(--fine-2);
+  rotate: 10deg;
+}
+
+.reveal__name {
+  color: var(--yellow);
+  font: var(--type-name);
+  letter-spacing: var(--track-hero);
+  overflow-wrap: anywhere;
+  animation: reveal-name 700ms var(--ease) both;
+}
+
+@keyframes reveal-name {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+.story {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+/* Fills the screen, behind everything else in the story */
+.story__next {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.story__bars {
+  position: relative;
+  display: flex;
+  gap: var(--space-4);
+  margin-top: calc(-1 * var(--fine-2));
+}
+
+.story__bar {
+  height: 4px;
+  flex: 1;
+  border-radius: var(--radius-full);
+  background: var(--on-photo-faint);
+}
+
+.story__bar--seen { background: var(--white); }
+
+.story__close {
+  position: relative;
+  align-self: flex-end;
+  margin-top: var(--fine-12);
+  pointer-events: auto;
+}
+
+.story__panel { position: relative; margin-top: auto; }
+
+.story__label {
+  padding: var(--fine-6) var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.story__hint {
+  position: relative;
+  margin: var(--space-40) 0;
+  color: var(--on-photo-quiet);
+  text-align: center;
+}
+
+.faces-line { display: flex; align-items: center; gap: var(--space-8); }
+
+.camera {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.camera__task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--fine-2);
+}
+
+.camera__label { color: var(--yellow); }
+
+.camera__frame {
+  position: absolute;
+  top: calc(var(--status-height) + 146px);
+  right: var(--space-40);
+  bottom: 252px;
+  left: var(--space-40);
+}
+
+.camera__frame > i {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 0 solid var(--white);
+}
+
+.camera__frame > :nth-child(1) { top: 0; left: 0; border-width: var(--space-4) 0 0 var(--space-4); }
+.camera__frame > :nth-child(2) { top: 0; right: 0; border-width: var(--space-4) var(--space-4) 0 0; }
+.camera__frame > :nth-child(3) { bottom: 0; left: 0; border-width: 0 0 var(--space-4) var(--space-4); }
+.camera__frame > :nth-child(4) { right: 0; bottom: 0; border-width: 0 var(--space-4) var(--space-4) 0; }
+
+.camera__buttons {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 calc(var(--space-24) + var(--space-8));
+  margin-bottom: calc(var(--space-24) + var(--space-4));
+}
+
+.camera__recent {
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: var(--fine-2) solid var(--white);
+  border-radius: var(--radius-12);
+  cursor: pointer;
+}
+
+.camera__recent > img { width: 100%; height: 100%; object-fit: cover; }
+.camera__recent > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.camera__shutter {
+  width: 80px;
+  height: 80px;
+  border: var(--space-4) solid var(--white);
+  border-radius: var(--radius-full);
+  background: radial-gradient(var(--yellow) 32px, transparent 33px);
+}
+
+.camera__shutter:active { transform: scale(0.94); }
+
+.camera__close {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--dark-2);
+  color: var(--white);
+}
+
+/* Lets the lines break where they do in Figma */
+.story__panel > p { margin-right: calc(-1 * var(--space-8)); }

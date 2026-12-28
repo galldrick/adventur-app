@@ -25,5 +25,6 @@
   border-radius: var(--radius-12);
 }
 
+.team-sticker--large { padding: var(--space-8) var(--space-16); white-space: nowrap; }
 .team-sticker--yellow { background: var(--yellow); color: var(--ink); }
 .team-sticker--ink { background: var(--ink); color: var(--white); }

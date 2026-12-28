@@ -32,6 +32,8 @@ function OrganiserDetail() {
   const share = () => navigate('/book/done/share')
   // TODO(decision): only for groups over a certain price, and that price isn't set
   const invite = () => (state.draft.pay === 'full' ? navigate(`${here}/add-group`) : share())
+  // Once the game is on, this goes back to it instead of starting again
+  const startPath = { waiting: '/day/start', playing: '/game', finished: `/results/${booking.id}` }[state.game.stage]
   const paidText = `${count} of ${of} paid`
 
   return (
@@ -92,7 +94,7 @@ function OrganiserDetail() {
           sub={state.gameDay ? 'Only you can start it.' : `Unlocks on ${booking.dateShort}. Only you can start it.`}
           // TODO(decision): the unlocked look isn't designed, so it only gains an arrow
           arrow={state.gameDay}
-          onClick={state.gameDay ? () => navigate('/day/start') : undefined}
+          onClick={state.gameDay ? () => navigate(startPath) : undefined}
         />
         <ButtonRow>
           <Button variant="soft" icon="share" onClick={share}>Share invite</Button>

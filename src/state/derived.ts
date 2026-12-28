@@ -48,6 +48,9 @@ function paymentsAt(count: number) {
 export const me = ({ role }: PrototypeState) => (role === 'guest' ? people.sam : people.alex)
 export const emailOf = (state: PrototypeState) => state.email ?? me(state).email ?? ''
 
+/** Which challenge Team 1 is on, counting from 0. Only the third and fourth can be played. */
+export const currentChallenge = ({ game }: PrototypeState) => (game.lunchDone ? 3 : 2)
+
 export function currentScores({ game }: PrototypeState) {
   if (game.stage === 'finished') return scores.final
   return game.lunchDone ? scores.after : scores.before

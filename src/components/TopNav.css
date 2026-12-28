@@ -12,4 +12,4 @@
   text-align: center;
 }
 
-.top-nav--on-dark .top-nav__title { color: var(--dark-text); }
+.top-nav--on-dark .top-nav__title { color: var(--white); }

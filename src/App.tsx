@@ -20,6 +20,12 @@ import { Reviews } from './screens/browse/Reviews'
 import { Saved } from './screens/browse/Saved'
 import { Search } from './screens/browse/Search'
 import { ComponentsPage } from './screens/ComponentsPage'
+import { DrawingTeams } from './screens/day/DrawingTeams'
+import { HowItWorks } from './screens/day/HowItWorks'
+import { QuickCheck } from './screens/day/QuickCheck'
+import { Reveal } from './screens/day/Reveal'
+import { StartEvent } from './screens/day/StartEvent'
+import { Teams } from './screens/day/Teams'
 import { CheckEmail } from './screens/first-open/CheckEmail'
 import { CreateAccount } from './screens/first-open/CreateAccount'
 import { InviteCode } from './screens/first-open/InviteCode'
@@ -32,6 +38,16 @@ import { PaySheet } from './screens/guest/PaySheet'
 import { WebJoin } from './screens/guest/WebJoin'
 import { WebPaid } from './screens/guest/WebPaid'
 import { YoureIn } from './screens/guest/YoureIn'
+import { Assigned } from './screens/live/Assigned'
+import { Camera } from './screens/live/Camera'
+import { Challenges } from './screens/live/Challenges'
+import { EndEvent } from './screens/live/EndEvent'
+import { Handover } from './screens/live/Handover'
+import { LateJoin } from './screens/live/LateJoin'
+import { LiveGame } from './screens/live/LiveGame'
+import { Scoreboard } from './screens/live/Scoreboard'
+import { Spectator } from './screens/live/Spectator'
+import { Submitted } from './screens/live/Submitted'
 import { NotBuiltYet } from './screens/NotBuiltYet'
 import { AddGroup } from './screens/organiser/AddGroup'
 import { BookingDetail } from './screens/organiser/BookingDetail'
@@ -97,6 +113,24 @@ export function App() {
             <Route path="/join/:code/pay" element={<PaySheet />} />
             <Route path="/join/:code/done" element={<YoureIn />} />
             <Route path="/join/:code/email" element={<EmailUpdates />} />
+
+            <Route path="/day/start" element={<StartEvent />} />
+            <Route path="/day/check" element={<QuickCheck />} />
+            <Route path="/day/reveal" element={<Reveal />} />
+            <Route path="/day/drawing" element={<DrawingTeams />} />
+            <Route path="/day/teams" element={<Teams />} />
+            <Route path="/day/how-it-works" element={<HowItWorks />} />
+
+            <Route path="/game" element={<LiveGame />} />
+            <Route path="/game/camera" element={<Camera />} />
+            <Route path="/game/submitted" element={<Submitted />} />
+            <Route path="/game/challenges" element={<Challenges />} />
+            <Route path="/game/scores" element={<Scoreboard />} />
+            <Route path="/game/late-join" element={<LateJoin />} />
+            <Route path="/game/assigned" element={<Assigned />} />
+            <Route path="/game/watch" element={<Spectator />} />
+            <Route path="/game/handover" element={<Handover />} />
+            <Route path="/game/end" element={<EndEvent />} />
 
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/proto" element={<PrototypeMenu />} />

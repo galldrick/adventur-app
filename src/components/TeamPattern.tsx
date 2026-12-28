@@ -29,6 +29,6 @@ export function TeamPattern({ pattern, style, className, children }: Props) {
 }
 
 /** The team's name on its pattern. */
-export function TeamSticker({ tone, children }: { tone: 'yellow' | 'ink'; children: ReactNode }) {
-  return <span className={cx('team-sticker', `team-sticker--${tone}`, 'type-t3')}>{children}</span>
+export function TeamSticker({ tone, large, children }: { tone: 'yellow' | 'ink'; large?: boolean; children: ReactNode }) {
+  return <span className={cx('team-sticker', `team-sticker--${tone}`, large && 'team-sticker--large', 'type-t3')}>{children}</span>
 }

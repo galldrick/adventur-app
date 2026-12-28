@@ -11,22 +11,24 @@ type Props = {
   footer?: ReactNode
   /** A full-width photo behind the status bar. */
   hero?: ReactNode
-  surface?: 'white' | 'yellow'
+  surface?: 'white' | 'yellow' | 'ink'
   /** Sits behind everything, e.g. confetti. */
   backdrop?: ReactNode
   /** 40 between sections instead of 24. */
   calm?: boolean
+  /** 16 between sections, used during the game. */
+  snug?: boolean
   children: ReactNode
 }
 
 /** The layout every screen shares: status bar, scrolling content, then buttons or tabs. */
-export function Screen({ tab, footer, hero, surface = 'white', backdrop, calm, children }: Props) {
+export function Screen({ tab, footer, hero, surface = 'white', backdrop, calm, snug, children }: Props) {
   return (
     <div className={cx('screen', `screen--${surface}`)}>
       {backdrop}
       <div className={cx('screen__scroll', tab && 'screen__scroll--with-tabs')}>
-        {hero ?? <StatusBar />}
-        <main className={cx('screen__content', calm && 'screen__content--calm')}>{children}</main>
+        {hero ?? <StatusBar tone={surface === 'ink' ? 'light' : 'dark'} />}
+        <main className={cx('screen__content', calm && 'screen__content--calm', snug && 'screen__content--snug')}>{children}</main>
       </div>
       {footer}
       {tab && <div className="screen__tabs"><NavBar active={tab} /></div>}
@@ -46,6 +48,9 @@ export function Heading({ title, text, overline, centre }: {
     </div>
   )
 }
+
+/** A plain paragraph. */
+export const BodyText = ({ children }: { children: ReactNode }) => <p className="body-text type-callout">{children}</p>
 
 /** A section heading, with an optional value or link on the right. */
 export function Section({ title, aside, tight, children }: {

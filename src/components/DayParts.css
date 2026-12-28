@@ -1,0 +1,176 @@
+.ends-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.ready-count { display: flex; flex-direction: column; gap: var(--space-4); }
+.ready-count__label { color: var(--dark-text); }
+.ready-count__line { display: flex; align-items: baseline; gap: var(--space-8); }
+.ready-count__number { color: var(--yellow); }
+
+.ready-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 78px));
+  gap: var(--space-16) var(--fine-12);
+}
+
+.ready-grid__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fine-6);
+}
+
+.ready-grid__person--waiting { color: var(--dark-faint); }
+.ready-grid__person--waiting .avatar { opacity: 0.35; }
+.ready-grid__face { position: relative; display: flex; }
+
+.ready-grid__tick {
+  position: absolute;
+  right: calc(-1 * var(--fine-2));
+  bottom: calc(-1 * var(--fine-2));
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.face-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fine-12) var(--space-8);
+}
+
+.face-grid__add {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--stone-dark);
+  border-radius: var(--radius-full);
+  background: var(--soft);
+}
+
+.answer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fine-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  text-align: left;
+}
+
+.answer-card--highlight { background: var(--yellow); }
+.answer-card--tight { gap: var(--space-8); }
+.answer-card__sub { color: var(--ink-2); }
+.answer-card--tight .answer-card__sub { color: var(--grey); }
+
+.rules-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fine-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.rules-card__title { color: var(--yellow); }
+.rules-card__row { display: flex; gap: var(--space-8); }
+
+.rules-card__rule {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--fine-6);
+  padding: var(--fine-10);
+  border-radius: var(--radius-12);
+  background: var(--dark-2);
+}
+
+.rules-card__rule > svg { color: var(--yellow); }
+
+.shuffle {
+  position: relative;
+  height: 420px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.shuffle__card {
+  position: absolute;
+  width: 170px;
+  height: 240px;
+  border-radius: var(--radius-24);
+}
+
+.shuffle__card--one { top: 50px; left: 22px; background: var(--dark-1); rotate: -6deg; }
+.shuffle__card--two { top: 48px; left: 167px; rotate: 6deg; }
+
+.shuffle__face {
+  position: absolute;
+  animation: shuffle 1700ms ease-in-out infinite;
+}
+
+.shuffle__face--faded .avatar { opacity: 0.6; }
+
+@keyframes shuffle {
+  0%, 100% { transform: none; }
+  35% { transform: translate(var(--dx), var(--dy)); }
+  65% { transform: translate(calc(var(--dx) * 0.3), calc(var(--dy) * -0.6)); }
+}
+
+.shuffle__spinner {
+  width: 48px;
+  height: 48px;
+  animation: spin 1100ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.team-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12) var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--yellow);
+}
+
+.team-card {
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: var(--radius-24);
+  background: var(--soft);
+}
+
+.team-card__top { height: 80px; }
+
+.team-card__top .team-pattern__content {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-16);
+}
+
+.team-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fine-12);
+  padding: var(--space-16);
+}
+
+.team-card__rename { color: var(--ink-2); }
+.team-card__faces { display: flex; gap: var(--space-8); }
+.team-card__sub { color: var(--grey); }

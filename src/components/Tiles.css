@@ -91,6 +91,8 @@
   color: var(--ink-2);
 }
 
+.note--on-dark { color: var(--dark-text); text-align: left; }
+
 .text-button {
   position: relative;
   color: var(--ink);

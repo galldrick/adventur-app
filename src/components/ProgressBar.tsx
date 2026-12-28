@@ -6,7 +6,7 @@ type Props = {
   max?: number
   height?: 4 | 6 | 8 | 10
   fill?: 'yellow' | 'ink' | 'white'
-  track?: 'soft' | 'white' | 'dark'
+  track?: 'soft' | 'white' | 'dark' | 'deep'
   label?: string
 }
 

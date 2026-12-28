@@ -1,3 +1,4 @@
+import type { PhotoName } from '../components/images'
 import type { PersonId } from './people'
 
 /** Priya runs Team 1’s phone, Ben asks to take over, and Sam joins Team 2 late. */
@@ -12,16 +13,25 @@ export const teams = {
   },
 } as const
 
-export type Challenge = { id: string; name: string; points: number }
+export type Challenge = {
+  id: string; name: string; points: number; photo: PhotoName
+  /** The name where there isn't much room. */
+  short?: string
+  /** What the photo has to show. */
+  proof?: string
+}
 
 /** Six named examples; there are eight in the game. */
 export const challenges: Challenge[] = [
-  { id: 'toast', name: 'Rooftop toast', points: 80 },
-  { id: 'outfit', name: 'Charity shop outfit', points: 60 },
-  { id: 'lunch', name: 'Lunch for six for under £15', points: 50 },
-  { id: 'selfie', name: 'Street performer selfie', points: 40 },
-  { id: 'view', name: 'Find a free view', points: 40 },
-  { id: 'high-five', name: 'Strangers’ high five', points: 30 },
+  { id: 'toast', name: 'Rooftop toast', points: 80, photo: 'champ' },
+  { id: 'outfit', name: 'Charity shop outfit', points: 60, photo: 'run' },
+  {
+    id: 'lunch', name: 'Lunch for six for under £15', points: 50, photo: 'chips',
+    short: 'Lunch for six', proof: 'Photo of the whole team with the receipt.',
+  },
+  { id: 'selfie', name: 'Street performer selfie', points: 40, photo: 'flash' },
+  { id: 'view', name: 'Find a free view', points: 40, photo: 'champ' },
+  { id: 'high-five', name: 'Strangers’ high five', points: 30, photo: 'run' },
 ]
 export const challengeCount = 8
 

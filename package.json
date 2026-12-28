@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource/inter": "^6.0.1",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

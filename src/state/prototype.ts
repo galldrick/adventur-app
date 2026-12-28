@@ -43,7 +43,14 @@ export type PrototypeState = {
     promo: string
   }
   guest: { paid: boolean; updates: 'none' | 'account' | 'email' }
-  game: { stage: 'waiting' | 'playing' | 'finished'; lunchDone: boolean }
+  game: {
+    stage: 'waiting' | 'playing' | 'finished'
+    lunchDone: boolean
+    /** The photo waiting to be submitted. */
+    proof?: string
+    /** The photo submitted for the lunch challenge. */
+    lunchPhoto?: string
+  }
 }
 
 export const startingFilters: Filters = {

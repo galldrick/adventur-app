@@ -20,6 +20,9 @@
   --stone: #d6d3cc; /* grab handle, toggle off, ticket perforation, unavailable dots */
   --stone-light: #e2dfd8; /* timeline line, "More" share button */
   --dark-track: #333333; /* unfilled part of bars and rings on dark cards */
+  --stone-dark: #c9c5bc; /* dashed outline of the empty place in a group */
+  --dark-mark: #555555; /* the "?" on locked challenges */
+  --dark-faint: #8a8a8a; /* "Waiting" */
   --share-messages: #34c759;
   --share-whatsapp: #25d366;
   --share-mail: #3a82f7;
@@ -28,9 +31,14 @@
 
   /* See-through colours */
   --dim: rgb(15 15 15 / 50%); /* over a photo with a count on it */
+  --photo-dim: rgb(15 15 15 / 25%); /* over full-screen photos */
+  --photo-dim-strong: rgb(15 15 15 / 30%);
+  --on-photo-faint: rgb(255 255 255 / 35%); /* story bars still to come */
+  --on-photo-quiet: rgb(255 255 255 / 70%);
   --hairline: rgb(15 15 15 / 8%);
   --glass-light: rgb(255 255 255 / 80%);
   --glass-dark: rgb(15 15 15 / 35%);
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 12%); /* the thin light edge on dark glass */
   --glass-filter: blur(20px) saturate(160%);
 
   /* Spacing */
@@ -60,10 +68,12 @@
   --radius-bar: 3px; /* price highlighter and confetti */
 
   /* Type: use as `font: var(--type-t2); letter-spacing: var(--track-t2);` */
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-text: 'Inter', system-ui, sans-serif;
 
   --type-hero: 800 64px/60px var(--font-display);
+  --type-points: 800 96px/90px var(--font-display); /* "+50" */
+  --type-name: 800 72px/68px var(--font-display); /* the name at the reveal */
   --type-big: 700 44px/48px var(--font-display);
   --type-t2: 700 28px/32px var(--font-display);
   --type-t3: 700 22px/26px var(--font-display);

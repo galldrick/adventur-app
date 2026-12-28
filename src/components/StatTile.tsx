@@ -7,11 +7,13 @@ type Props = {
   tone?: 'soft' | 'butter' | 'yellow' | 'dark'
   /** The large live-score version, with the caption above the number. */
   score?: boolean
+  /** Grey caption. */
+  quiet?: boolean
 }
 
-export function StatTile({ value, caption, tone = 'soft', score }: Props) {
+export function StatTile({ value, caption, tone = 'soft', score, quiet }: Props) {
   return (
-    <div className={cx('stat-tile', `stat-tile--${tone}`, score && 'stat-tile--score')}>
+    <div className={cx('stat-tile', `stat-tile--${tone}`, score && 'stat-tile--score', quiet && 'stat-tile--quiet')}>
       <span className={score ? 'type-big' : 'type-t3'}>{value}</span>
       <span className="stat-tile__caption type-caption">{caption}</span>
     </div>

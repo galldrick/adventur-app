@@ -1,0 +1,304 @@
+.game-top { display: flex; align-items: center; gap: var(--fine-12); }
+.game-top > h1 { min-width: 0; flex: 1; }
+
+.game-top__tile {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-8);
+  background: var(--dark-2);
+}
+
+.score-button { width: 100%; text-align: left; }
+
+.challenge-card {
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: var(--radius-24);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.challenge-card__photo { position: relative; height: 150px; }
+.challenge-card__photo > img { width: 100%; height: 100%; object-fit: cover; }
+
+.challenge-card__pills {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+  left: var(--space-16);
+  display: flex;
+  justify-content: space-between;
+}
+
+.challenge-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+}
+
+.challenge-card__text { color: var(--ink-2); }
+
+.challenge-card__add {
+  position: relative;
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.challenge-card__add > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.challenge-card__add > .icon-tile { position: relative; }
+
+.up-next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--dark-text);
+}
+
+.up-next__bar {
+  width: 28px;
+  height: 6px;
+  border-radius: var(--radius-bar);
+  background: var(--dark-2);
+}
+
+.up-next__bar--done { background: var(--yellow); }
+.up-next__bar--now { background: var(--white); }
+
+/* 358 from the top of the content to the points, as in Figma */
+.polaroid-space { height: 358px; flex-shrink: 0; }
+
+.polaroid {
+  position: relative;
+  left: calc(50% - 122px);
+  display: flex;
+  width: 220px;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--fine-10) var(--fine-10) var(--space-16);
+  border-radius: var(--radius-12);
+  background: var(--white);
+  color: var(--ink);
+  rotate: 5deg;
+  translate: 0 47px;
+  animation: polaroid-in 600ms var(--ease) both;
+}
+
+.polaroid > img {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--fine-6);
+  object-fit: cover;
+}
+
+@keyframes polaroid-in {
+  from { opacity: 0; transform: translateY(-80px) rotate(-14deg); }
+}
+
+.points-won {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-24);
+}
+
+.points-won__number {
+  color: var(--yellow);
+  font: var(--type-points);
+  letter-spacing: var(--track-hero);
+  animation: points-in 500ms 250ms var(--ease) both;
+}
+
+@keyframes points-in {
+  from { opacity: 0; transform: scale(0.4); }
+}
+
+.lead-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--fine-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--dark-1);
+}
+
+.lead-card__team { display: flex; width: 100%; flex-direction: column; gap: var(--fine-6); }
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.challenge-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--dark-1);
+  text-align: left;
+}
+
+.challenge-tile__top {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 90px;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-2);
+  color: var(--dark-mark);
+}
+
+.challenge-tile__top > img { width: 100%; height: 100%; object-fit: cover; }
+
+.challenge-tile__top > .icon-tile {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+}
+
+.challenge-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--fine-10) var(--fine-12) var(--fine-12);
+}
+
+.challenge-tile__points { color: var(--dark-text); }
+.challenge-tile--now { background: var(--yellow); color: var(--ink); }
+.challenge-tile--now .challenge-tile__points { color: var(--ink-2); }
+
+.podium {
+  display: flex;
+  height: 300px;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.podium__team {
+  display: flex;
+  width: 150px;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.podium__team--one > :first-child { color: var(--yellow); }
+
+.podium__bar {
+  width: 100%;
+  border-radius: var(--radius-16);
+  transform-origin: bottom;
+  animation: podium-up var(--time-fill) var(--ease) both;
+}
+
+@keyframes podium-up {
+  from { transform: scaleY(0); }
+}
+
+.feed-row {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--dark-1);
+}
+
+.feed-row__text { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.feed-row__when { color: var(--dark-text); }
+.feed-row__points { color: var(--yellow); }
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-24) 0;
+  border-radius: var(--radius-24);
+  background: var(--yellow);
+}
+
+.qr-card__code {
+  width: 220px;
+  height: 220px;
+  border-radius: var(--radius-16);
+  background: var(--white);
+  fill: var(--ink);
+}
+
+.assigned-panel {
+  height: 260px;
+  flex-shrink: 0;
+  border-radius: var(--radius-32);
+}
+
+.assigned-panel .team-pattern__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slightly off centre, as drawn */
+.assigned-panel .team-sticker { rotate: 5deg; translate: -12px 4px; }
+
+.team-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.team-summary__text { display: flex; flex-direction: column; }
+.team-summary__sub { color: var(--grey); }
+
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--dark-1);
+}
+
+.team-row__swatch { width: 40px; height: 40px; border-radius: var(--radius-8); }
+.team-row__text { display: flex; flex-direction: column; gap: var(--fine-6); }
+
+.dark-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--dark-2);
+}
+
+.dark-note__text { color: var(--dark-text); }
+
+.handover-faces { display: flex; align-items: flex-start; justify-content: center; }
+.handover-faces > * + * { margin-left: calc(-1 * var(--fine-12)); }
+
+.sheet-text { display: flex; flex-direction: column; gap: var(--space-8); }
+.sheet-text__text { color: var(--ink-2); }

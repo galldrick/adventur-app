@@ -13,6 +13,7 @@
 .progress-bar--track-soft { background: var(--soft); }
 .progress-bar--track-white { background: var(--white); }
 .progress-bar--track-dark { background: var(--dark-track); }
+.progress-bar--track-deep { background: var(--dark-2); }
 .progress-bar__fill--yellow { background: var(--yellow); }
 .progress-bar__fill--ink { background: var(--ink); }
 .progress-bar__fill--white { background: var(--white); }

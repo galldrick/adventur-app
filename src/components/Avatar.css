@@ -13,6 +13,10 @@
 }
 
 .avatar--ring { border: var(--fine-2) solid var(--white); }
+.avatar--ring-ink { border-color: var(--ink); }
+.avatar--ring-dark { border-color: var(--dark-1); }
+.avatar--ring-thick { border-width: var(--fine-3); }
+.avatar--ring-yellow { border: var(--fine-3) solid var(--yellow); }
 .avatar--ink { background: var(--ink); color: var(--yellow); font: var(--type-t3); }
 .avatar--yellow { background: var(--yellow); }
 .avatar--count { font: var(--type-micro); }
@@ -25,3 +29,4 @@
 
 .avatar-stack { display: flex; flex-shrink: 0; }
 .avatar-stack > * + * { margin-left: calc(-1 * var(--space-8)); }
+.avatar-stack--loose > * + * { margin-left: calc(-1 * var(--fine-6)); }

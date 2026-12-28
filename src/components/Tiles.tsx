@@ -84,13 +84,14 @@ export function ActionTile({ icon, title, sub, onClick }: {
 }
 
 /** A small note with an icon. */
-export function Note({ icon, strong, children }: { icon: IconName; strong?: boolean; children: ReactNode }) {
-  return (
-    <p className={cx('note', strong ? 'type-label' : 'type-caption')}>
-      <Icon name={icon} size={16} />
-      <span>{children}</span>
-    </p>
-  )
+export function Note({ icon, strong, onDark, onClick, children }: {
+  icon: IconName; strong?: boolean; onDark?: boolean; onClick?: () => void; children: ReactNode
+}) {
+  const className = cx('note', onDark && 'note--on-dark', strong ? 'type-label' : 'type-caption')
+  const content = <><Icon name={icon} size={16} /><span>{children}</span></>
+  return onClick
+    ? <button type="button" className={className} onClick={onClick}>{content}</button>
+    : <p className={className}>{content}</p>
 }
 
 /** A line of text that works as a button. */
