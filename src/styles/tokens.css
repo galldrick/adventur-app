@@ -27,6 +27,7 @@
   --canvas: #f7f6f2; /* desktop page behind the phone frame */
 
   /* See-through colours */
+  --dim: rgb(15 15 15 / 50%); /* over a photo with a count on it */
   --hairline: rgb(15 15 15 / 8%);
   --glass-light: rgb(255 255 255 / 80%);
   --glass-dark: rgb(15 15 15 / 35%);
@@ -49,6 +50,7 @@
   /* Radius */
   --radius-8: 8px;
   --radius-12: 12px;
+  --radius-14: 14px; /* tilted photos in empty states */
   --radius-16: 16px;
   --radius-24: 24px;
   --radius-32: 32px;
@@ -66,6 +68,7 @@
   --type-t3: 700 22px/26px var(--font-display);
   --type-headline: 600 17px/22px var(--font-text);
   --type-callout: 400 15px/20px var(--font-text);
+  --type-label-soft: 500 13px/16px var(--font-text);
   --type-label: 600 13px/16px var(--font-text);
   --type-caption: 500 12px/16px var(--font-text);
   --type-button: 700 17px/22px var(--font-display);
@@ -84,6 +87,7 @@
   --phone-height: 852px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bottom-gap: max(var(--space-24), var(--safe-bottom)); /* Figma's 24 includes the home indicator */
   --status-height: var(--safe-top); /* becomes 54px in the desktop phone frame */
 
   /* Motion */

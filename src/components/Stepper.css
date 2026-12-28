@@ -1,0 +1,25 @@
+.stepper {
+  display: flex;
+  height: 64px;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.stepper__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.stepper__label { color: var(--grey); }
+
+.stepper__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.stepper__unit { color: var(--ink-2); }

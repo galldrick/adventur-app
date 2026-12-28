@@ -14,13 +14,15 @@ type Props = {
   aside?: ReactNode
   /** Top left, usually a Pill. */
   tag?: ReactNode
+  /** Replaces the title strip with anything else. */
+  info?: ReactNode
   saved?: boolean
   onSave?: () => void
   onOpen?: () => void
 }
 
 export function PhotoCard({
-  photo, height = 232, title, sub, aside, tag, saved = false, onSave, onOpen,
+  photo, height = 232, title, sub, aside, tag, info, saved = false, onSave, onOpen,
 }: Props) {
   return (
     <div className="photo-card" style={{ height }}>
@@ -42,7 +44,7 @@ export function PhotoCard({
           />
         </div>
       )}
-      {title && (
+      {info ? <Glass className="photo-card__info photo-card__info--custom">{info}</Glass> : title && (
         <Glass className="photo-card__info">
           <div className="photo-card__text">
             <span className="type-headline">{title}</span>

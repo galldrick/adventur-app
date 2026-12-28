@@ -14,6 +14,8 @@
 
 .icon-tile--white { background: var(--white); }
 .icon-tile--soft { background: var(--soft); }
+.icon-tile--butter { background: var(--butter); }
+.icon-tile--mint { background: var(--mint); color: var(--forest); }
 .icon-tile--yellow { background: var(--yellow); }
 .icon-tile--ink { background: var(--ink); color: var(--white); }
 .icon-tile--ink-yellow { background: var(--ink); color: var(--yellow); }

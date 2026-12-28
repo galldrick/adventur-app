@@ -13,11 +13,12 @@ type Props = {
   icon?: IconName
   /** With a photo the card becomes a tier card. */
   photo?: PhotoName
+  photoHeight?: number
   /** Goes between the title and the text, e.g. a price. */
   children?: ReactNode
 }
 
-export function OptionCard({ title, sub, selected = false, onSelect, icon, photo, children }: Props) {
+export function OptionCard({ title, sub, selected = false, onSelect, icon, photo, photoHeight, children }: Props) {
   return (
     <button
       type="button"
@@ -25,7 +26,7 @@ export function OptionCard({ title, sub, selected = false, onSelect, icon, photo
       aria-pressed={selected}
       onClick={onSelect}
     >
-      {photo && <img className="option-card__photo" src={photoUrl(photo)} alt="" />}
+      {photo && <img className="option-card__photo" src={photoUrl(photo)} style={{ height: photoHeight }} alt="" />}
       {selected && <span className="option-card__check"><CheckBadge /></span>}
       <span className="option-card__body">
         {icon && <IconTile icon={icon} tone={selected ? 'yellow' : 'white'} />}

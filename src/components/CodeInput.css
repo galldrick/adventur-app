@@ -1,0 +1,63 @@
+.code {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.code__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code--digits { gap: var(--space-8); }
+
+.code--digits .code__cell {
+  height: 64px;
+  flex: 1;
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  font: var(--type-t2);
+  letter-spacing: var(--track-t2);
+}
+
+.code--digits .code__cell--next { background: var(--butter); }
+
+.code--invite { gap: var(--fine-6); }
+
+.code--invite .code__cell {
+  width: 44px;
+  height: 56px;
+  border-radius: var(--radius-12);
+  background: var(--white);
+  font: var(--type-t3);
+  letter-spacing: var(--track-t3);
+}
+
+.code--invite .code__cell--next { box-shadow: inset 0 0 0 var(--fine-2) var(--ink); }
+
+/* The dash halfway through an invite code */
+.code--invite .code__cell:nth-child(3)::after {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  content: '';
+  translate: -50%;
+}
+
+.code--invite .code__cell:nth-child(4) { margin-left: calc(var(--space-8) + var(--fine-6)); }
+
+.code__input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px; /* stops iPhones zooming in */
+  inset: 0;
+  opacity: 0;
+}

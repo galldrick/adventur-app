@@ -30,7 +30,7 @@ export const screens: ScreenEntry[] = [
   },
   {
     name: 'Check email', flow: 'B3a · Email code or magic link', section: 'First open', phase: 3,
-    path: '/check-email',
+    path: '/check-email?code=4812',
     needs: { signedIn: false },
   },
   {
@@ -39,7 +39,7 @@ export const screens: ScreenEntry[] = [
   },
   {
     name: 'Invite code', flow: 'E1 · Invite code', section: 'First open', phase: 3,
-    path: '/invite',
+    path: '/invite?code=K7Q4MX',
   },
   {
     name: 'Explore', flow: 'B1 · Explore', section: 'Browse', phase: 3,
@@ -52,7 +52,7 @@ export const screens: ScreenEntry[] = [
   },
   {
     name: 'Search', flow: 'B1 · Search', section: 'Browse', phase: 3,
-    path: '/search',
+    path: '/search?q=pub',
   },
   {
     name: 'Results', flow: 'B1 · Results', section: 'Browse', phase: 3,

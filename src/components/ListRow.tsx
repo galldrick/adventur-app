@@ -16,15 +16,17 @@ type Props = {
   surface?: 'none' | 'soft' | 'butter' | 'ink'
   /** Slightly tighter, used with round avatars. */
   compact?: boolean
+  /** A little more air between the two lines. */
+  roomy?: boolean
   /** For rows you pick from a list. */
   selected?: boolean
   onClick?: () => void
 }
 
 export function ListRow({
-  leading, title, sub, strongSub, trailing, arrow, surface = 'none', compact, selected, onClick,
+  leading, title, sub, strongSub, trailing, arrow, surface = 'none', compact, roomy, selected, onClick,
 }: Props) {
-  const className = cx('list-row', `list-row--${surface}`, compact && 'list-row--compact')
+  const className = cx('list-row', `list-row--${surface}`, compact && 'list-row--compact', roomy && 'list-row--roomy')
   const content = (
     <>
       {leading}

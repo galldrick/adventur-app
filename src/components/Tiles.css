@@ -1,0 +1,108 @@
+.choice-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fine-2);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  text-align: left;
+}
+
+.choice-tile > .choice-tile__accent { margin-bottom: var(--fine-2); }
+.choice-tile__sub { color: var(--grey); }
+
+.choice-tile--selected { background: var(--ink); color: var(--white); }
+.choice-tile--selected .choice-tile__accent,
+.choice-tile--selected .choice-tile__sub { color: var(--yellow); }
+
+.big-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  text-align: left;
+}
+
+.big-option--selected { background: var(--butter); }
+
+.big-option__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.big-option__sub { color: var(--ink-2); }
+
+.info-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.info-tile__text { display: flex; min-width: 0; flex-direction: column; }
+.info-tile__caption { color: var(--grey); }
+
+.step-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.step-tile__number {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.step-tile__text { color: var(--grey); }
+
+.action-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  text-align: left;
+}
+
+.action-tile__sub { color: var(--grey); }
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--ink-2);
+}
+
+.text-button {
+  position: relative;
+  color: var(--ink);
+  font: var(--type-label);
+  white-space: nowrap;
+}
+
+.text-button--quiet { color: var(--ink-2); }
+
+/* A bigger area to tap than the words themselves */
+.text-button::after {
+  position: absolute;
+  content: '';
+  inset: calc(-1 * var(--fine-12)) calc(-1 * var(--space-8));
+}

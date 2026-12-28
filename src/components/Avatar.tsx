@@ -10,7 +10,7 @@ type Props = {
   text?: string
   icon?: IconName
   tone?: 'soft' | 'ink' | 'yellow' | 'count'
-  size?: 24 | 32 | 36 | 40 | 44 | 48 | 64 | 72 | 96
+  size?: 24 | 28 | 32 | 36 | 40 | 44 | 48 | 64 | 72 | 96
   ring?: boolean
   name?: string
 }
@@ -26,13 +26,17 @@ export function Avatar({ photo, text, icon, tone = 'soft', size = 40, ring, name
   )
 }
 
-type StackProps = { photos: PhotoName[]; more?: number; size?: Props['size'] }
+type StackProps = {
+  /** Starts the stack with text, e.g. "You". */
+  first?: string
+  photos: PhotoName[]; more?: number | string; size?: Props['size'] }
 
-export function AvatarStack({ photos, more, size = 36 }: StackProps) {
+export function AvatarStack({ first, photos, more, size = 36 }: StackProps) {
   return (
     <span className="avatar-stack">
+      {first && <Avatar text={first} tone="count" size={size} ring />}
       {photos.map((photo, i) => <Avatar key={i} photo={photo} size={size} ring />)}
-      {more ? <Avatar text={`+${more}`} tone="count" size={size} ring /> : null}
+      {more ? <Avatar text={typeof more === 'number' ? `+${more}` : more} tone="count" size={size} ring /> : null}
     </span>
   )
 }

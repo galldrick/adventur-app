@@ -41,6 +41,11 @@
   pointer-events: none;
 }
 
+.photo-card__info--custom {
+  display: block;
+  padding: var(--fine-12);
+}
+
 .photo-card__text {
   display: flex;
   min-width: 0;

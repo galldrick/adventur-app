@@ -1,0 +1,121 @@
+.explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.explore-header > :first-child { width: 280px; }
+.explore-header__hello { margin-bottom: var(--fine-2); color: var(--grey); }
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fine-12);
+}
+
+.sheet-buttons {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--space-8);
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.quiet { color: var(--ink-2); }
+.good { color: var(--forest); }
+
+.search-hits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.count-badge {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--yellow);
+}
+
+.saved-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.find-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.budget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-24);
+  border-radius: var(--radius-24);
+  background: var(--butter);
+  color: var(--ink-2);
+}
+
+.budget__amount { color: var(--ink); }
+
+.budget-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--grey);
+}
+
+.fit-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.fit-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.match-name { margin-top: var(--space-4); }
+.match-title { color: var(--forest); }
+
+.also-fit {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  text-align: left;
+}
+
+.also-fit__text { display: flex; flex: 1; flex-direction: column; gap: var(--fine-2); }
+.also-fit__text > :first-child { color: var(--grey); }

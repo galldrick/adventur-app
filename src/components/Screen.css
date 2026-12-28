@@ -1,0 +1,73 @@
+.screen {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.screen__scroll {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.screen__scroll::-webkit-scrollbar { display: none; }
+
+.screen__content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-8) var(--space-16) var(--space-24);
+}
+
+.screen__content--calm { gap: var(--space-40); }
+
+/* Leaves room to scroll the last item clear of the floating tab bar */
+.screen__scroll--with-tabs .screen__content {
+  padding-bottom: calc(72px + var(--fine-12) + var(--bottom-gap));
+}
+
+.screen__tabs {
+  position: absolute;
+  z-index: 5;
+  right: var(--space-16);
+  bottom: var(--bottom-gap);
+  left: var(--space-16);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading--centre { text-align: center; }
+.heading__overline { margin-bottom: var(--space-8); color: var(--grey); }
+.heading__text { margin-top: var(--space-8); color: var(--ink-2); }
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.section--tight { gap: var(--fine-12); }
+
+.section__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.group--row { flex-flow: row wrap; }

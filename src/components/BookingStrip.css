@@ -1,0 +1,16 @@
+.booking-strip {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--ink);
+  color: var(--white);
+  text-align: left;
+}
+
+.booking-strip__text { display: flex; flex: 1; flex-direction: column; gap: var(--fine-6); }
+.booking-strip__top { display: flex; justify-content: space-between; }
+.booking-strip__when { color: var(--yellow); }
+.booking-strip__paid { color: var(--dark-text); }

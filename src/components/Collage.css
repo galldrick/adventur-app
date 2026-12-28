@@ -1,0 +1,31 @@
+.collage {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.collage__item { position: absolute; }
+
+.collage__photo {
+  border: var(--space-4) solid var(--white);
+  border-radius: var(--radius-14);
+  object-fit: cover;
+}
+
+.collage__photo--round { border-radius: var(--radius-16); }
+.collage__photo--faded { border: 0; opacity: 0.5; }
+
+.sticker {
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--yellow);
+  color: var(--ink);
+  font: var(--type-headline);
+  letter-spacing: var(--track-headline);
+  white-space: nowrap;
+}
+
+.sticker--small {
+  padding: var(--fine-6) var(--fine-12);
+  border-radius: var(--radius-12);
+}

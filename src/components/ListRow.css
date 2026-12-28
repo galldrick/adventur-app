@@ -30,6 +30,7 @@
 .list-row--butter .list-row__sub,
 .list-row__sub--strong { color: var(--ink-2); }
 .list-row--ink .list-row__sub { color: var(--dark-text); }
+.list-row--roomy .list-row__text { gap: var(--space-4); }
 
 /* Rows inside a grouped card sit closer together */
 .grouped-list .list-row {

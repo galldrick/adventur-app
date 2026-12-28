@@ -11,9 +11,11 @@ const items: { label: string; icon: IconName; to: string }[] = [
   { label: 'Profile', icon: 'user', to: '/profile' },
 ]
 
+export type NavTab = 'Explore' | 'Saved' | 'Bookings' | 'Profile'
+
 type Props = {
   /** Forces a tab to look active on screens that live outside its address. */
-  active?: 'Explore' | 'Saved' | 'Bookings' | 'Profile'
+  active?: NavTab
 }
 
 export function NavBar({ active }: Props) {

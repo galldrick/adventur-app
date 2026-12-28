@@ -22,8 +22,8 @@ export const iconNames = Object.keys(icons) as IconName[]
 type Props = {
   name: IconName
   size?: 16 | 20 | 24
-  /** Yellow fill with an ink outline, for saved hearts and stars. */
-  filled?: boolean
+  /** Yellow fill with an ink outline, for saved hearts and stars. `solid` is all one colour. */
+  filled?: boolean | 'solid'
 }
 
 export function Icon({ name, size = 20, filled }: Props) {
@@ -33,7 +33,7 @@ export function Icon({ name, size = 20, filled }: Props) {
       size={size}
       strokeWidth={size === 16 ? 1.5 : 1.75}
       absoluteStrokeWidth
-      fill={filled ? 'var(--yellow)' : 'none'}
+      fill={filled === 'solid' ? 'currentColor' : filled ? 'var(--yellow)' : 'none'}
       style={{ flexShrink: 0 }}
       aria-hidden
     />

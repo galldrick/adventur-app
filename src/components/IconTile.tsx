@@ -6,18 +6,20 @@ import './IconTile.css'
 
 type Props = {
   icon: IconName
-  size?: 24 | 32 | 36 | 40 | 48 | 56 | 64
-  tone?: 'white' | 'soft' | 'yellow' | 'ink' | 'ink-yellow' | 'dark' | 'glass'
+  size?: 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64
+  tone?: 'white' | 'soft' | 'butter' | 'mint' | 'yellow' | 'ink' | 'ink-yellow' | 'dark' | 'glass'
   /** Square tiles have an 8 radius, tappable controls 12, round tiles are circles. */
   shape?: 'square' | 'control' | 'round'
-  filled?: boolean
+  filled?: boolean | 'solid'
+  /** Overrides the icon size that goes with the tile size. */
+  iconSize?: 16 | 20 | 24
   /** With a label and onClick the tile becomes a button. */
   label?: string
   onClick?: () => void
 }
 
 export function IconTile({
-  icon, size = 40, tone = 'white', shape = 'square', filled, label, onClick,
+  icon, size = 40, tone = 'white', shape = 'square', filled, iconSize, label, onClick,
 }: Props) {
   const className = cx(
     'icon-tile',
@@ -25,7 +27,7 @@ export function IconTile({
     tone === 'glass' ? 'glass' : `icon-tile--${tone}`,
   )
   const style = { '--tile-size': `${size}px` } as CSSProperties
-  const glyph = <Icon name={icon} size={size <= 32 ? 16 : size >= 56 ? 24 : 20} filled={filled} />
+  const glyph = <Icon name={icon} size={iconSize ?? (size <= 32 ? 16 : size >= 56 ? 24 : 20)} filled={filled} />
   return onClick ? (
     <button type="button" className={className} style={style} aria-label={label} onClick={onClick}>
       {glyph}
@@ -36,6 +38,6 @@ export function IconTile({
 }
 
 /** The yellow tick shown on whatever is selected. */
-export function CheckBadge() {
-  return <IconTile icon="check" size={24} tone="yellow" shape="round" />
+export function CheckBadge({ size = 24 }: { size?: 24 | 28 }) {
+  return <IconTile icon="check" size={size} tone="yellow" shape="round" />
 }

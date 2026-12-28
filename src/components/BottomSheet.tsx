@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cx } from './cx'
 import { OverlayContext } from './PhoneFrame'
+import { StatusBar } from './StatusBar'
 import './BottomSheet.css'
 
 type Props = {
@@ -10,12 +11,14 @@ type Props = {
   label?: string
   /** `dark` is the floating version used over the live game. */
   tone?: 'light' | 'dark'
+  /** 24 instead of 32 below the buttons. */
+  tight?: boolean
   onClose: () => void
   children: ReactNode
 }
 
 /** Slides up over the whole phone. Tap outside it, or press Escape, to close. */
-export function BottomSheet({ title, label, tone = 'light', onClose, children }: Props) {
+export function BottomSheet({ title, label, tone = 'light', tight, onClose, children }: Props) {
   const overlay = useContext(OverlayContext)
   const sheet = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
@@ -37,7 +40,8 @@ export function BottomSheet({ title, label, tone = 'light', onClose, children }:
   return createPortal(
     <div className={cx('sheet-layer', tone === 'dark' && 'sheet-layer--dark')}>
       <div className="sheet-layer__scrim" onClick={onClose} />
-      <div ref={sheet} className="sheet" role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
+      <StatusBar tone="light" overlay />
+      <div ref={sheet} className={cx('sheet', tight && 'sheet--tight')} role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
         {tone === 'light' && <span className="sheet__handle" />}
         {title && <h2 className="type-t3">{title}</h2>}
         {children}

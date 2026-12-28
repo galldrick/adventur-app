@@ -1,5 +1,17 @@
 import type { ExperienceId, TierId } from '../data/experiences'
 
+export type DayType = 'daytime' | 'night' | 'teams' | 'surprise'
+export type When = 'this-weekend' | 'next-weekend' | 'pick-dates'
+export type MatchKind = 'daytime' | 'night' | 'competitive' | 'surprise'
+
+export type Filters = {
+  people: number
+  /** Lowest and highest price per person, in pounds. */
+  price: [number, number]
+  type: DayType | 'any'
+  when: When
+}
+
 export type Role = 'organiser' | 'guest' | 'honour' | 'late' | 'spectator'
 
 /** Everything the prototype remembers between screens and visits. */
@@ -14,7 +26,10 @@ export type PrototypeState = {
   paymentFails: boolean
 
   // Set by the tester as they go
+  email: string
   saved: ExperienceId[]
+  filters: Filters
+  match: { size: '4–6' | '7–15' | '16+'; budget: number; kinds: MatchKind[] }
   draft: {
     date: string
     people: number
@@ -28,6 +43,10 @@ export type PrototypeState = {
   game: { stage: 'waiting' | 'playing' | 'finished'; lunchDone: boolean }
 }
 
+export const startingFilters: Filters = {
+  people: 12, price: [25, 80], type: 'any', when: 'this-weekend',
+}
+
 /** The starting point: what Figma shows for Alex, 12 days before the day. */
 export const initialState: PrototypeState = {
   role: 'organiser',
@@ -37,7 +56,10 @@ export const initialState: PrototypeState = {
   gameDay: false,
   bookingMade: true,
   paymentFails: false,
+  email: 'alex@example.com',
   saved: ['budget-vs-luxury', 'pub-golf', 'mystery-day'],
+  filters: startingFilters,
+  match: { size: '7–15', budget: 80, kinds: ['night', 'competitive'] },
   draft: {
     date: '2027-03-13',
     people: 12,
