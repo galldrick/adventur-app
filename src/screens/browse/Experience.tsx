@@ -21,6 +21,7 @@ import { reviews } from '../../data/browse'
 import { booking } from '../../data/booking'
 import { experiences, placeholderRating, tiers, type Experience as Day, type TierId } from '../../data/experiences'
 import { pounds } from '../../state/derived'
+import { initialState } from '../../state/prototype'
 import { usePrototype } from '../../state/PrototypeProvider'
 import { useSaved } from '../../state/useSaved'
 import './Experience.css'
@@ -43,6 +44,14 @@ function ExperiencePage({ day }: { day: Day }) {
   const [tier, setTier] = useState<TierId>()
   const designed = day.id === 'budget-vs-luxury'
   const openReviews = () => navigate(`/experience/${day.id}/reviews`)
+
+  const checkDates = () => {
+    // A different day out starts a new booking
+    if (state.draft.experience !== day.id) {
+      update({ draft: { ...initialState.draft, experience: day.id, tier: state.draft.tier } })
+    }
+    navigate('/book/1')
+  }
 
   const pickTier = (picked: TierId) => {
     setTier(picked)
@@ -80,7 +89,7 @@ function ExperiencePage({ day }: { day: Day }) {
         <span className="type-caption">From</span>
         <PriceHighlight amount={pounds(day.price)} />
       </div>
-      <Button icon="calendar" onClick={() => navigate('/book/1')}>Check dates</Button>
+      <Button icon="calendar" onClick={checkDates}>Check dates</Button>
     </div>
   )
 

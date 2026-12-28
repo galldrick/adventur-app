@@ -1,0 +1,21 @@
+.success-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--fine-12) var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--mint);
+  color: var(--forest);
+}
+
+.success-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--mint);
+  color: var(--forest);
+}
+
+.success-card__text { display: flex; flex-direction: column; gap: var(--fine-2); }

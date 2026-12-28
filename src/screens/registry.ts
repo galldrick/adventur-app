@@ -1,4 +1,5 @@
-import type { PrototypeState } from '../state/prototype'
+import { promo } from '../data/booking'
+import { initialState, type PrototypeState } from '../state/prototype'
 
 export type ScreenEntry = {
   name: string
@@ -111,6 +112,7 @@ export const screens: ScreenEntry[] = [
   {
     name: 'Promo code', flow: 'C3 · Promo or gift code (sheet)', section: 'Booking', phase: 4,
     path: '/book/3/promo',
+    needs: { draft: { ...initialState.draft, promo: promo.code } },
   },
   {
     name: 'Book 4', flow: 'C4 · Step 4 · Check and pay', section: 'Booking', phase: 4,
@@ -123,7 +125,6 @@ export const screens: ScreenEntry[] = [
   {
     name: 'Payment failed', flow: 'C5a · Payment failed', section: 'Booking', phase: 4,
     path: '/book/failed',
-    needs: { paymentFails: true },
   },
   {
     name: 'Booked', flow: "C6 · You're booked", section: 'Booking', phase: 4,

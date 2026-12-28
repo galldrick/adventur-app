@@ -1,0 +1,31 @@
+.booking-pills { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+
+.booking-total { display: flex; flex-direction: column; }
+.booking-total--right { align-items: flex-end; }
+.booking-total__caption { color: var(--grey); }
+
+.booking-progress {
+  display: flex;
+  justify-content: center;
+  padding: var(--fine-10) 0;
+  margin-top: calc(var(--space-40) + var(--space-24) + var(--space-8));
+}
+
+.booked-ticket {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: var(--fine-12);
+}
+
+.booked-ticket__size { width: 310px; margin-right: var(--fine-10); }
+
+.booked-text { padding-bottom: var(--fine-12); }
+.booked-text > p { margin-top: var(--space-8); color: var(--ink-2); }
+
+.share-hint { color: var(--ink-2); }
+
+/* The button matches the height of the field beside it */
+.promo-entry { display: flex; gap: var(--space-8); }
+.promo-entry > .button { width: 96px; height: auto; flex: none; }

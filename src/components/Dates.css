@@ -1,0 +1,37 @@
+.date-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--fine-12) 0;
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.date-tile__weekday { color: var(--grey); }
+.date-tile:disabled { color: var(--grey); cursor: default; }
+
+.date-tile__dots { display: flex; gap: var(--fine-3); }
+
+.date-tile__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--stone);
+}
+
+.date-tile__dot--free { background: var(--forest); }
+
+.date-tile--selected { background: var(--ink); color: var(--white); }
+.date-tile--selected .date-tile__weekday { color: var(--white); }
+.date-tile--selected .date-tile__dot--free { background: var(--yellow); }
+
+.date-tag {
+  display: flex;
+  width: 72px;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--fine-12);
+  border-radius: var(--radius-16);
+}

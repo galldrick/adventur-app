@@ -10,7 +10,7 @@ type Props = {
   text?: string
   icon?: IconName
   tone?: 'soft' | 'ink' | 'yellow' | 'count'
-  size?: 24 | 28 | 32 | 36 | 40 | 44 | 48 | 64 | 72 | 96
+  size?: 24 | 28 | 32 | 36 | 40 | 44 | 48 | 64 | 72 | 96 | 140
   ring?: boolean
   name?: string
 }

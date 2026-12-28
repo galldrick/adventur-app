@@ -5,6 +5,8 @@
   flex-direction: column;
 }
 
+.screen--yellow { background: var(--yellow); }
+
 .screen__scroll {
   position: relative;
   display: flex;

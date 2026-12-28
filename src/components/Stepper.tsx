@@ -1,3 +1,4 @@
+import { cx } from './cx'
 import { IconTile } from './IconTile'
 import './Stepper.css'
 
@@ -7,17 +8,19 @@ type Props = {
   value: number
   min: number
   max: number
+  /** The taller version with a larger number, on "Step 1". */
+  big?: boolean
   onChange: (value: number) => void
 }
 
-export function Stepper({ label, unit, value, min, max, onChange }: Props) {
+export function Stepper({ label, unit, value, min, max, big, onChange }: Props) {
   const move = (by: number) => onChange(Math.min(max, Math.max(min, value + by)))
   return (
-    <div className="stepper">
+    <div className={cx('stepper', big && 'stepper--big')}>
       <div className="stepper__text">
         <span className="stepper__label type-caption">{label}</span>
         <span className="stepper__value" aria-live="polite">
-          <span className="type-t2">{value}</span>
+          <span className={big ? 'type-big' : 'type-t2'}>{value}</span>
           <span className="stepper__unit type-callout">{unit}</span>
         </span>
       </div>

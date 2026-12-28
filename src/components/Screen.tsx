@@ -11,15 +11,19 @@ type Props = {
   footer?: ReactNode
   /** A full-width photo behind the status bar. */
   hero?: ReactNode
+  surface?: 'white' | 'yellow'
+  /** Sits behind everything, e.g. confetti. */
+  backdrop?: ReactNode
   /** 40 between sections instead of 24. */
   calm?: boolean
   children: ReactNode
 }
 
 /** The layout every screen shares: status bar, scrolling content, then buttons or tabs. */
-export function Screen({ tab, footer, hero, calm, children }: Props) {
+export function Screen({ tab, footer, hero, surface = 'white', backdrop, calm, children }: Props) {
   return (
-    <div className="screen">
+    <div className={cx('screen', `screen--${surface}`)}>
+      {backdrop}
       <div className={cx('screen__scroll', tab && 'screen__scroll--with-tabs')}>
         {hero ?? <StatusBar />}
         <main className={cx('screen__content', calm && 'screen__content--calm')}>{children}</main>

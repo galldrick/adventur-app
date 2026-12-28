@@ -9,14 +9,6 @@
   background: var(--soft);
 }
 
-.anchor-card__photo {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  border-radius: var(--radius-12);
-  object-fit: cover;
-}
-
 .anchor-card__text {
   display: flex;
   min-width: 0;

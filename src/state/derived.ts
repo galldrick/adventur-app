@@ -1,18 +1,23 @@
 import { promo } from '../data/booking'
-import { tiers } from '../data/experiences'
+import { experiences, tiers } from '../data/experiences'
 import { scores } from '../data/game'
+import type { ExperienceId } from '../data/experiences'
 import type { PrototypeState } from './prototype'
 
 export const pounds = (amount: number) => `£${amount.toLocaleString('en-GB')}`
 
+/** Only Budget vs Luxury has tiers so far. */
+export const hasTiers = (id: ExperienceId) => id === 'budget-vs-luxury'
+
 /** What the booking being made costs. Whoever it's for goes free. */
 export function draftCosts({ draft }: PrototypeState) {
-  const share = tiers[draft.tier].price
+  const share = hasTiers(draft.experience) ? tiers[draft.tier].price : experiences[draft.experience].price
   const payers = draft.people - (draft.guestOfHonour ? 1 : 0)
   const total = share * payers
   // TODO(decision): the code only comes off the organiser's own payment for now
-  const today = (draft.pay === 'split' ? share : total) - (draft.promo ? promo.amount : 0)
-  return { share, payers, total, today }
+  const beforeCode = draft.pay === 'split' ? share : total
+  const today = Math.max(0, beforeCode - (draft.promo ? promo.amount : 0))
+  return { share, payers, total, beforeCode, today }
 }
 
 /** Group payments on the example booking: 11 people pay £120 each. */

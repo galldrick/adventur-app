@@ -8,6 +8,8 @@
   background: var(--soft);
 }
 
+.stepper--big { height: 80px; }
+
 .stepper__text {
   display: flex;
   flex: 1;

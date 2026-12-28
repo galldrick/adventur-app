@@ -1,5 +1,14 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
+import { BookCheck } from './screens/booking/BookCheck'
+import { BookDate } from './screens/booking/BookDate'
+import { Booked } from './screens/booking/Booked'
+import { BookHonour } from './screens/booking/BookHonour'
+import { BookPay } from './screens/booking/BookPay'
+import { PaymentFailed } from './screens/booking/PaymentFailed'
+import { Processing } from './screens/booking/Processing'
+import { PromoCode } from './screens/booking/PromoCode'
+import { ShareInvite } from './screens/booking/ShareInvite'
 import { Experience } from './screens/browse/Experience'
 import { Explore } from './screens/browse/Explore'
 import { Filters } from './screens/browse/Filters'
@@ -47,6 +56,16 @@ export function App() {
             <Route path="/match/result" element={<MatchResult />} />
             <Route path="/experience/:id" element={<Experience />} />
             <Route path="/experience/:id/reviews" element={<Reviews />} />
+
+            <Route path="/book/1" element={<BookDate />} />
+            <Route path="/book/2" element={<BookHonour />} />
+            <Route path="/book/3" element={<BookPay />} />
+            <Route path="/book/3/promo" element={<PromoCode />} />
+            <Route path="/book/4" element={<BookCheck />} />
+            <Route path="/book/processing" element={<Processing />} />
+            <Route path="/book/failed" element={<PaymentFailed />} />
+            <Route path="/book/done" element={<Booked />} />
+            <Route path="/book/done/share" element={<ShareInvite />} />
 
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/proto" element={<PrototypeMenu />} />

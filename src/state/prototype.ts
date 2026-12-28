@@ -31,13 +31,15 @@ export type PrototypeState = {
   filters: Filters
   match: { size: '4–6' | '7–15' | '16+'; budget: number; kinds: MatchKind[] }
   draft: {
+    experience: ExperienceId
     date: string
     people: number
     tier: TierId
     guestOfHonour: boolean
     honourName: string
     pay: 'split' | 'full'
-    promo: boolean
+    /** The code that was applied, or empty. */
+    promo: string
   }
   guest: { paid: boolean; updates: 'none' | 'account' | 'email' }
   game: { stage: 'waiting' | 'playing' | 'finished'; lunchDone: boolean }
@@ -61,13 +63,14 @@ export const initialState: PrototypeState = {
   filters: startingFilters,
   match: { size: '7–15', budget: 80, kinds: ['night', 'competitive'] },
   draft: {
+    experience: 'budget-vs-luxury',
     date: '2027-03-13',
     people: 12,
     tier: 'premium',
     guestOfHonour: true,
     honourName: 'Jordan',
     pay: 'split',
-    promo: false,
+    promo: '',
   },
   guest: { paid: false, updates: 'none' },
   game: { stage: 'waiting', lunchDone: false },

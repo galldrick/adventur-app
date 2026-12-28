@@ -7,7 +7,7 @@ import './IconTile.css'
 type Props = {
   icon: IconName
   size?: 20 | 24 | 28 | 32 | 36 | 40 | 48 | 56 | 64
-  tone?: 'white' | 'soft' | 'butter' | 'mint' | 'yellow' | 'ink' | 'ink-yellow' | 'dark' | 'glass'
+  tone?: 'white' | 'soft' | 'butter' | 'mint' | 'forest' | 'yellow' | 'ink' | 'ink-yellow' | 'dark' | 'glass'
   /** Square tiles have an 8 radius, tappable controls 12, round tiles are circles. */
   shape?: 'square' | 'control' | 'round'
   filled?: boolean | 'solid'

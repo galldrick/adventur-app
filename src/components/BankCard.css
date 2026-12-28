@@ -1,0 +1,36 @@
+.bank-card-area {
+  position: relative;
+  width: 300px;
+  height: 180px;
+  align-self: center;
+}
+
+.bank-card {
+  position: absolute;
+  top: 31px;
+  left: 32px;
+  display: flex;
+  width: 220px;
+  flex-direction: column;
+  gap: var(--fine-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-20);
+  background: var(--ink);
+  color: var(--white);
+  transform: rotate(6deg);
+}
+
+.bank-card__chip {
+  width: 36px;
+  height: 26px;
+  border-radius: var(--fine-6);
+  background: var(--yellow);
+}
+
+.bank-card__name { color: var(--dark-text); }
+
+.bank-card__badge {
+  position: absolute;
+  top: 110px;
+  left: 210px;
+}

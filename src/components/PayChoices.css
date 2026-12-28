@@ -1,0 +1,28 @@
+.split-choice {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  color: var(--ink);
+  text-align: left;
+}
+
+.split-choice--selected { background: var(--butter); }
+
+.split-choice__top { display: flex; align-items: center; justify-content: space-between; }
+.split-choice__amount { display: flex; align-items: baseline; gap: var(--space-8); }
+.split-choice__each,
+.split-choice__note { color: var(--ink-2); }
+.split-choice__people { display: flex; flex-wrap: wrap; gap: var(--fine-6); }
+
+/* The empty circle on whatever isn't picked */
+.pay-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--white);
+}

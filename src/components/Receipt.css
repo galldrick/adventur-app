@@ -1,0 +1,13 @@
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.receipt__line { display: flex; justify-content: space-between; }
+.receipt__line dt { color: var(--grey); }
+.receipt__line dd { margin: 0; }
+.receipt__line--saving dt,
+.receipt__line--saving dd { color: var(--forest); }
+.receipt__line--total dt { color: var(--ink); }

@@ -20,4 +20,10 @@
   content: '';
 }
 
+.price--big .price__amount::before {
+  right: var(--space-4);
+  bottom: var(--fine-2);
+  height: 12px;
+}
+
 .price__unit { color: var(--grey); }

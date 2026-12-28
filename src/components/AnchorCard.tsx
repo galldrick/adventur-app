@@ -1,8 +1,9 @@
-import { photoUrl, type PhotoName } from './images'
+import type { PhotoName } from './images'
+import { Thumb } from './Thumb'
 import './AnchorCard.css'
 
 type Props = {
-  photo: PhotoName
+  photo?: PhotoName
   title: string
   sub: string
   action?: string
@@ -13,7 +14,7 @@ type Props = {
 export function AnchorCard({ photo, title, sub, action = 'Edit', onAction }: Props) {
   return (
     <div className="anchor-card">
-      <img className="anchor-card__photo" src={photoUrl(photo)} alt="" />
+      <Thumb photo={photo} width={56} height={56} />
       <div className="anchor-card__text">
         <span className="type-headline">{title}</span>
         <span className="anchor-card__sub type-caption">{sub}</span>
