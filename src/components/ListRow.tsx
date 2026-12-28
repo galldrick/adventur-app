@@ -16,11 +16,13 @@ type Props = {
   surface?: 'none' | 'soft' | 'butter' | 'ink'
   /** Slightly tighter, used with round avatars. */
   compact?: boolean
+  /** For rows you pick from a list. */
+  selected?: boolean
   onClick?: () => void
 }
 
 export function ListRow({
-  leading, title, sub, strongSub, trailing, arrow, surface = 'none', compact, onClick,
+  leading, title, sub, strongSub, trailing, arrow, surface = 'none', compact, selected, onClick,
 }: Props) {
   const className = cx('list-row', `list-row--${surface}`, compact && 'list-row--compact')
   const content = (
@@ -39,7 +41,7 @@ export function ListRow({
     </>
   )
   return onClick ? (
-    <button type="button" className={className} onClick={onClick}>{content}</button>
+    <button type="button" className={className} aria-pressed={selected} onClick={onClick}>{content}</button>
   ) : (
     <div className={className}>{content}</div>
   )

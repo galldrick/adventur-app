@@ -55,3 +55,15 @@ a {
     transition-duration: 1ms !important;
   }
 }
+
+/* Feel like an app: holding a finger down doesn't select text or open menus */
+body {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input {
+  -webkit-user-select: text;
+  user-select: text;
+}

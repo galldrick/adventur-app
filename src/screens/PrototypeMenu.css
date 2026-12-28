@@ -1,0 +1,14 @@
+.prototype-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-8) var(--space-16) calc(var(--space-40) + var(--safe-bottom));
+}
+
+.prototype-menu__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.prototype-menu__note { color: var(--ink-2); }
