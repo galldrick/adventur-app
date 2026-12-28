@@ -1,0 +1,29 @@
+.team-pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-pattern--ink { background: var(--ink); }
+.team-pattern--yellow { background: var(--yellow); }
+.team-pattern--stripes { background: var(--white); }
+
+.team-pattern__stripes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+
+.team-pattern__content {
+  position: relative;
+  height: 100%;
+}
+
+.team-sticker {
+  display: inline-block;
+  padding: var(--fine-6) var(--fine-12);
+  border-radius: var(--radius-12);
+}
+
+.team-sticker--yellow { background: var(--yellow); color: var(--ink); }
+.team-sticker--ink { background: var(--ink); color: var(--white); }

@@ -30,5 +30,7 @@
     width: var(--phone-width);
     height: var(--phone-height);
     border-radius: var(--radius-40);
+
+    --status-height: 54px;
   }
 }

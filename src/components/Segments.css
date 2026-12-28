@@ -1,0 +1,15 @@
+.segments {
+  display: flex;
+  width: 100%;
+  gap: var(--space-4);
+}
+
+.segments__part {
+  height: 4px;
+  flex: 1;
+  border-radius: var(--radius-full);
+  background: var(--soft);
+}
+
+.segments__part--ink { background: var(--ink); }
+.segments__part--forest { background: var(--forest); }

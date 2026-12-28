@@ -1,0 +1,24 @@
+.stat-tile {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+}
+
+.stat-tile--soft { background: var(--soft); }
+.stat-tile--butter { background: var(--butter); }
+.stat-tile--yellow { background: var(--yellow); }
+.stat-tile--dark { background: var(--dark-1); color: var(--white); }
+.stat-tile__caption { color: var(--ink-2); }
+
+/* Live scores: caption on top, bigger number */
+.stat-tile--score {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: var(--fine-12) var(--space-16);
+}
+
+.stat-tile--yellow .stat-tile__caption { color: var(--ink); }
+.stat-tile--dark .stat-tile__caption { color: var(--dark-text); }

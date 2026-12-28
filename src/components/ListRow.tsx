@@ -1,0 +1,46 @@
+import type { ReactNode } from 'react'
+import { cx } from './cx'
+import { Icon } from './Icon'
+import './ListRow.css'
+
+type Props = {
+  /** Usually an Avatar or IconTile. */
+  leading?: ReactNode
+  title: ReactNode
+  sub?: ReactNode
+  /** Darker supporting text, for instructions rather than details. */
+  strongSub?: boolean
+  trailing?: ReactNode
+  /** Shows the arrow that means "opens another screen". */
+  arrow?: boolean
+  surface?: 'none' | 'soft' | 'butter' | 'ink'
+  /** Slightly tighter, used with round avatars. */
+  compact?: boolean
+  onClick?: () => void
+}
+
+export function ListRow({
+  leading, title, sub, strongSub, trailing, arrow, surface = 'none', compact, onClick,
+}: Props) {
+  const className = cx('list-row', `list-row--${surface}`, compact && 'list-row--compact')
+  const content = (
+    <>
+      {leading}
+      <span className="list-row__text">
+        <span className="type-headline">{title}</span>
+        {sub && (
+          <span className={cx('list-row__sub', 'type-caption', strongSub && 'list-row__sub--strong')}>
+            {sub}
+          </span>
+        )}
+      </span>
+      {trailing}
+      {arrow && <Icon name="next" />}
+    </>
+  )
+  return onClick ? (
+    <button type="button" className={className} onClick={onClick}>{content}</button>
+  ) : (
+    <div className={className}>{content}</div>
+  )
+}

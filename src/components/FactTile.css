@@ -1,0 +1,12 @@
+.fact-tile {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--fine-12);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.fact-tile--highlight { background: var(--butter); }
+.fact-tile__caption { color: var(--grey); }

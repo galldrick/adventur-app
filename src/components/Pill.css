@@ -1,0 +1,21 @@
+.pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--fine-6) var(--fine-12);
+  border-radius: var(--radius-16);
+  color: var(--ink);
+  font: var(--type-label);
+  white-space: nowrap;
+}
+
+.pill--with-icon { padding-left: var(--space-8); }
+
+.pill--ink { background: var(--ink); color: var(--white); }
+.pill--yellow { background: var(--yellow); }
+.pill--butter { background: var(--butter); }
+.pill--soft { background: var(--soft); }
+.pill--mint { background: var(--mint); color: var(--forest); }
+.pill--white { background: var(--white); }
+.pill--on-dark { background: var(--dark-2); color: var(--white); }

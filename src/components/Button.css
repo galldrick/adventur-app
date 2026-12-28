@@ -1,0 +1,32 @@
+.button {
+  display: flex;
+  width: 100%;
+  height: 56px;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-16);
+  font: var(--type-button);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.button:active { opacity: 0.8; }
+.button:disabled { opacity: 0.4; cursor: default; }
+
+.button--primary { background: var(--yellow); }
+.button--dark { background: var(--ink); color: var(--white); }
+.button--soft { background: var(--soft); }
+.button--white { background: var(--white); }
+.button--on-dark { background: var(--dark-2); color: var(--white); }
+
+/* Two buttons side by side share the width equally */
+.button-row {
+  display: flex;
+  width: 100%;
+  gap: var(--space-8);
+}
+
+.button-row > .button { width: auto; flex: 1 1 0; }

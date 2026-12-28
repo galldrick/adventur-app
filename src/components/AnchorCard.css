@@ -1,0 +1,29 @@
+.anchor-card {
+  color: var(--ink);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.anchor-card__photo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-12);
+  object-fit: cover;
+}
+
+.anchor-card__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--fine-2);
+}
+
+.anchor-card__sub { color: var(--grey); }
+.anchor-card__action { color: var(--ink-2); font: var(--type-label); }

@@ -1,0 +1,38 @@
+/* On a phone the real status bar shows, so this only keeps its space clear. */
+.status-bar {
+  height: var(--status-height);
+  flex-shrink: 0;
+}
+
+.status-bar--overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+}
+
+.status-bar__content {
+  display: none;
+}
+
+@media (min-width: 500px) {
+  .status-bar__content {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-16) var(--space-24) 0 var(--space-40);
+    color: var(--ink);
+    font: var(--type-headline);
+  }
+
+  .status-bar__battery {
+    width: 68px;
+    height: 12px;
+    border-radius: var(--space-4);
+    background: currentcolor;
+  }
+
+  .status-bar--light .status-bar__content {
+    color: var(--white);
+  }
+}

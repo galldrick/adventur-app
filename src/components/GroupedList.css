@@ -1,0 +1,15 @@
+.grouped-list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.grouped-list__title { color: var(--grey); }
+
+.grouped-list__rows {
+  color: var(--ink);
+  overflow: hidden;
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}

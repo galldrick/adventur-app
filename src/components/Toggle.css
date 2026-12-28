@@ -1,0 +1,26 @@
+.toggle {
+  display: flex;
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 var(--fine-3);
+  border-radius: var(--radius-full);
+  background: var(--stone);
+  transition: background var(--time-sheet) var(--ease);
+}
+
+.toggle__knob {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  transition: transform var(--time-sheet) var(--ease), background var(--time-sheet) var(--ease);
+}
+
+.toggle[aria-checked='true'] { background: var(--ink); }
+
+.toggle[aria-checked='true'] .toggle__knob {
+  background: var(--yellow);
+  transform: translateX(20px);
+}

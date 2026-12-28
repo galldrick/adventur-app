@@ -1,0 +1,64 @@
+.components-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-40);
+  padding: var(--space-8) var(--space-16) var(--space-40);
+}
+
+.components-page__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.components-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.components-page__wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.components-page__note { color: var(--grey); }
+.components-page__strong { color: var(--ink-2); }
+
+/* Coloured backdrops that run edge to edge */
+.components-page__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0 calc(-1 * var(--space-16));
+  padding: var(--space-24) var(--space-16);
+}
+
+.components-page__panel--ink { background: var(--ink); color: var(--white); }
+.components-page__panel--yellow { background: var(--yellow); }
+.components-page__panel--soft { background: var(--soft); }
+
+.components-page__photo {
+  background-position: center;
+  background-size: cover;
+}
+
+.components-page__ticket {
+  width: 310px;
+  align-self: center;
+  margin: var(--space-40) 0;
+}
+
+.components-page__pattern {
+  height: 80px;
+  border-radius: var(--radius-24);
+}
+
+.components-page__sticker {
+  position: absolute;
+  top: 22px;
+  left: var(--space-16);
+}

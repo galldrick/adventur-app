@@ -1,0 +1,20 @@
+.icon-tile {
+  color: var(--ink);
+  display: inline-flex;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-8);
+}
+
+.icon-tile--control { border-radius: var(--radius-12); }
+.icon-tile--round { border-radius: var(--radius-full); }
+
+.icon-tile--white { background: var(--white); }
+.icon-tile--soft { background: var(--soft); }
+.icon-tile--yellow { background: var(--yellow); }
+.icon-tile--ink { background: var(--ink); color: var(--white); }
+.icon-tile--ink-yellow { background: var(--ink); color: var(--yellow); }
+.icon-tile--dark { background: var(--dark-2); color: var(--yellow); }

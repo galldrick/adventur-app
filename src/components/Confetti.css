@@ -1,0 +1,28 @@
+.confetti {
+  position: absolute;
+  overflow: hidden;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti__piece {
+  position: absolute;
+  width: 10px;
+  height: 18px;
+  border-radius: var(--fine-2);
+  rotate: var(--turn);
+  animation: confetti-fall 1400ms var(--ease) both;
+}
+
+.confetti__piece--ink { background: var(--ink); }
+.confetti__piece--white { background: var(--white); }
+.confetti__piece--yellow { background: var(--yellow); }
+
+@keyframes confetti-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-400px) rotate(-220deg);
+  }
+
+  40% { opacity: 1; }
+}

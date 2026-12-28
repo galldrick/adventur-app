@@ -1,0 +1,51 @@
+.photo-card {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-24);
+}
+
+.photo-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-card__open {
+  position: absolute;
+  inset: 0;
+}
+
+.photo-card__tag {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--space-16);
+  pointer-events: none;
+}
+
+.photo-card__heart {
+  position: absolute;
+  top: var(--space-16);
+  right: var(--space-16);
+}
+
+.photo-card__info {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  left: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  pointer-events: none;
+}
+
+.photo-card__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--fine-2);
+}
+
+.photo-card__sub { color: var(--ink-2); }

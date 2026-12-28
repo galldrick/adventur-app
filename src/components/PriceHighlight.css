@@ -1,0 +1,23 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.price__amount { position: relative; }
+
+.price--highlight .price__amount { isolation: isolate; }
+
+.price--highlight .price__amount::before {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 8px;
+  border-radius: var(--radius-bar);
+  background: var(--yellow);
+  content: '';
+}
+
+.price__unit { color: var(--grey); }

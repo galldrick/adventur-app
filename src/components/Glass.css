@@ -1,0 +1,16 @@
+.glass {
+  color: var(--ink);
+  background: var(--glass-light);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+.glass--dark {
+  background: var(--glass-dark);
+  color: var(--white);
+}
+
+.glass--panel {
+  padding: var(--fine-12) var(--space-16);
+  border-radius: var(--radius-16);
+}

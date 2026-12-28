@@ -1,0 +1,26 @@
+import { photoUrl, type PhotoName } from './images'
+import './AnchorCard.css'
+
+type Props = {
+  photo: PhotoName
+  title: string
+  sub: string
+  action?: string
+  onAction?: () => void
+}
+
+/** Reminds people what they're booking, at the top of each step. */
+export function AnchorCard({ photo, title, sub, action = 'Edit', onAction }: Props) {
+  return (
+    <div className="anchor-card">
+      <img className="anchor-card__photo" src={photoUrl(photo)} alt="" />
+      <div className="anchor-card__text">
+        <span className="type-headline">{title}</span>
+        <span className="anchor-card__sub type-caption">{sub}</span>
+      </div>
+      {onAction && (
+        <button type="button" className="anchor-card__action" onClick={onAction}>{action}</button>
+      )}
+    </div>
+  )
+}

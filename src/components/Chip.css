@@ -1,0 +1,26 @@
+.chip {
+  display: inline-flex;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--fine-6);
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  font: var(--type-label);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.chip--with-icon { padding-left: var(--fine-12); }
+.chip--active { background: var(--ink); color: var(--white); }
+
+/* A row of chips that scrolls off the edge of the screen */
+.chip-row {
+  display: flex;
+  gap: var(--space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar { display: none; }

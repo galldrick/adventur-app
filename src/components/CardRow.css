@@ -1,0 +1,12 @@
+/* Equal-height rule: everything side by side stretches to the tallest */
+.card-row {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  gap: var(--space-8);
+}
+
+.card-row > * {
+  min-width: 0;
+  flex: 1 1 0;
+}

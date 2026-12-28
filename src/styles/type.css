@@ -1,0 +1,10 @@
+/* Text styles from the design system, e.g. className="type-t2" */
+.type-hero { font: var(--type-hero); letter-spacing: var(--track-hero); }
+.type-big { font: var(--type-big); letter-spacing: var(--track-big); }
+.type-t2 { font: var(--type-t2); letter-spacing: var(--track-t2); }
+.type-t3 { font: var(--type-t3); letter-spacing: var(--track-t3); }
+.type-headline { font: var(--type-headline); letter-spacing: var(--track-headline); }
+.type-callout { font: var(--type-callout); }
+.type-label { font: var(--type-label); }
+.type-caption { font: var(--type-caption); }
+.type-button { font: var(--type-button); }

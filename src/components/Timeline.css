@@ -1,0 +1,32 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  min-height: 52px;
+  gap: var(--space-16);
+}
+
+.timeline__item:last-child { min-height: 36px; }
+
+.timeline__item:not(:last-child)::before {
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: var(--stone-light);
+  content: '';
+}
+
+.timeline__text {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-4);
+}
+
+.timeline__sub { color: var(--ink-2); }

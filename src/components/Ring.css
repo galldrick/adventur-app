@@ -1,0 +1,27 @@
+.ring {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring__svg {
+  /* Start the fill at the top */
+  transform: rotate(-90deg);
+}
+
+.ring__fill {
+  animation: ring-fill var(--time-fill) var(--ease) both;
+}
+
+.ring__content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  text-align: center;
+}
+
+@keyframes ring-fill {
+  from { stroke-dasharray: 0 100; }
+}

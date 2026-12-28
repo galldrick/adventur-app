@@ -17,11 +17,13 @@
 
   /* Colours used in Figma but not listed in design-system.md */
   --scrim-dark: #3a3a3a; /* behind sheets over dark screens */
-  --handle: #d6d3cc; /* bottom sheet grab handle */
+  --stone: #d6d3cc; /* grab handle, toggle off, ticket perforation, unavailable dots */
+  --stone-light: #e2dfd8; /* timeline line, "More" share button */
+  --dark-track: #333333; /* unfilled part of bars and rings on dark cards */
   --share-messages: #34c759;
   --share-whatsapp: #25d366;
   --share-mail: #3a82f7;
-  --share-more: #e2dfd8;
+  --share-more: var(--stone-light);
   --canvas: #f7f6f2; /* desktop page behind the phone frame */
 
   /* See-through colours */
@@ -37,9 +39,12 @@
   --space-24: 24px;
   --space-40: 40px;
 
-  /* Pill padding: the one exception to the spacing scale */
-  --pill-y: 6px;
-  --pill-x: 12px;
+  /* Fine spacing: used inside small components in Figma, never between sections */
+  --fine-2: 2px;
+  --fine-3: 3px;
+  --fine-6: 6px;
+  --fine-10: 10px;
+  --fine-12: 12px;
 
   /* Radius */
   --radius-8: 8px;
@@ -48,7 +53,8 @@
   --radius-24: 24px;
   --radius-32: 32px;
   --radius-40: 40px;
-  --radius-round: 50%;
+  --radius-full: 999px; /* circles, bars and toggles */
+  --radius-bar: 3px; /* price highlighter and confetti */
 
   /* Type: use as `font: var(--type-t2); letter-spacing: var(--track-t2);` */
   --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
@@ -63,6 +69,9 @@
   --type-label: 600 13px/16px var(--font-text);
   --type-caption: 500 12px/16px var(--font-text);
   --type-button: 700 17px/22px var(--font-display);
+  --type-micro: 600 11px/14px var(--font-text); /* "+4" in avatar stacks */
+  --type-nav: 500 10px/12px var(--font-text);
+  --type-nav-active: 600 10px/12px var(--font-text);
 
   --track-hero: -0.04em;
   --track-big: -0.03em;
@@ -75,4 +84,10 @@
   --phone-height: 852px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --status-height: var(--safe-top); /* becomes 54px in the desktop phone frame */
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --time-sheet: 320ms;
+  --time-fill: 900ms;
 }
