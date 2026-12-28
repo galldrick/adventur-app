@@ -23,10 +23,12 @@
   --stone-dark: #c9c5bc; /* dashed outline of the empty place in a group */
   --dark-mark: #555555; /* the "?" on locked challenges */
   --dark-faint: #8a8a8a; /* "Waiting" */
+  --share-stories: #e1306c;
   --share-messages: #34c759;
   --share-whatsapp: #25d366;
   --share-mail: #3a82f7;
   --share-more: var(--stone-light);
+  --share-save: var(--stone-light);
   --canvas: #f7f6f2; /* desktop page behind the phone frame */
 
   /* See-through colours */
@@ -35,6 +37,7 @@
   --photo-dim-strong: rgb(15 15 15 / 30%);
   --on-photo-faint: rgb(255 255 255 / 35%); /* story bars still to come */
   --on-photo-quiet: rgb(255 255 255 / 70%);
+  --on-yellow: rgb(255 255 255 / 60%); /* stat boxes on the share card, unpicked photos */
   --hairline: rgb(15 15 15 / 8%);
   --glass-light: rgb(255 255 255 / 80%);
   --glass-dark: rgb(15 15 15 / 35%);

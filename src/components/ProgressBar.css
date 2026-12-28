@@ -7,6 +7,7 @@
 .progress-bar__fill {
   height: 100%;
   border-radius: inherit;
+  transition: width 400ms var(--ease);
   animation: progress-fill var(--time-fill) var(--ease) both;
 }
 

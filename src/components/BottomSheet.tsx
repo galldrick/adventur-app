@@ -18,12 +18,14 @@ type Props = {
   tight?: boolean
   /** Puts a close cross next to the title. */
   closeButton?: boolean
+  /** Shown above a dark sheet, e.g. what's being shared. Tapping around it still closes. */
+  stage?: ReactNode
   onClose: () => void
   children: ReactNode
 }
 
 /** Slides up over the whole phone. Tap outside it, or press Escape, to close. */
-export function BottomSheet({ title, label, tone = 'light', floating, tight, closeButton, onClose, children }: Props) {
+export function BottomSheet({ title, label, tone = 'light', floating, tight, closeButton, stage, onClose, children }: Props) {
   const overlay = useContext(OverlayContext)
   const sheet = useRef<HTMLDivElement>(null)
   const close = useRef(onClose)
@@ -46,7 +48,8 @@ export function BottomSheet({ title, label, tone = 'light', floating, tight, clo
     <div className={cx('sheet-layer', tone === 'dark' && 'sheet-layer--dark')}>
       <div className="sheet-layer__scrim" onClick={onClose} />
       <StatusBar tone="light" overlay />
-      <div ref={sheet} className={cx('sheet', tight && 'sheet--tight', floating && 'sheet--floating')} role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
+      {stage && <div className="sheet-layer__stage">{stage}</div>}
+      <div ref={sheet} className={cx('sheet', tight && 'sheet--tight', floating && 'sheet--floating', !!stage && 'sheet--dock')} role="dialog" aria-modal aria-label={title ?? label} tabIndex={-1}>
         {tone === 'light' && !floating && <span className="sheet__handle" />}
         {title && (
           <div className="sheet__title">

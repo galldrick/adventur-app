@@ -59,3 +59,7 @@
 }
 
 .search-summary__sub { color: var(--grey); }
+
+.search-bar--quiet { flex: none; background: var(--soft); color: var(--grey); }
+.search-bar--quiet .search-bar__input { font: var(--type-callout); letter-spacing: 0; }
+.search-bar--quiet .search-bar__input::placeholder { color: var(--grey); opacity: 1; }

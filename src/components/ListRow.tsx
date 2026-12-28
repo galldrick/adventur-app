@@ -12,7 +12,7 @@ type Props = {
   strongSub?: boolean
   trailing?: ReactNode
   /** Shows the arrow that means "opens another screen". */
-  arrow?: boolean
+  arrow?: boolean | 'small'
   surface?: 'none' | 'soft' | 'butter' | 'ink'
   /** Slightly tighter, used with round avatars. */
   compact?: boolean
@@ -39,7 +39,9 @@ export function ListRow({
         )}
       </span>
       {trailing}
-      {arrow && <Icon name="next" />}
+      {arrow === 'small'
+        ? <span className="list-row__small-arrow"><Icon name="next" size={16} /></span>
+        : arrow && <Icon name="next" />}
     </>
   )
   return onClick ? (

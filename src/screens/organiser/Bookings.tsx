@@ -1,4 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { PastCard } from '../../components/AfterParts'
 import { AnchorCard } from '../../components/AnchorCard'
 import { Button } from '../../components/Button'
 import { Collage, CollageItem } from '../../components/Collage'
@@ -11,27 +12,27 @@ import { Group, Heading, Screen, Section } from '../../components/Screen'
 import { Tabs } from '../../components/Tabs'
 import { booking, otherBookings } from '../../data/booking'
 import { experiences } from '../../data/experiences'
+import { scores, teams } from '../../data/game'
 import { groupPayments } from '../../state/derived'
 import { usePrototype } from '../../state/PrototypeProvider'
 import { GuestBefore } from '../guest/GuestBefore'
-import { NotBuiltYet } from '../NotBuiltYet'
 
 export function Bookings() {
   const { state } = usePrototype()
   const [params, setParams] = useSearchParams()
-  // Past bookings are Phase 8
-  if (params.get('tab') === 'past') return <NotBuiltYet />
-  if (state.role === 'guest' && state.guest.paid) return <GuestBefore />
+  const past = params.get('tab') === 'past'
+  const over = state.game.stage === 'finished'
+  if (state.role === 'guest' && state.guest.paid && !past && !over) return <GuestBefore />
   const hasBooking = state.role === 'organiser' && state.signedIn && state.bookingMade
   return (
     <Screen tab="Bookings">
       <h1 className="type-t2">Bookings</h1>
       <Tabs
         tabs={[{ id: 'upcoming', name: 'Upcoming' }, { id: 'past', name: 'Past' }]}
-        active="upcoming"
+        active={past ? 'past' : 'upcoming'}
         onChange={(tab) => setParams(tab === 'past' ? { tab } : {})}
       />
-      {hasBooking ? <Upcoming /> : <Empty />}
+      {past && state.signedIn ? <Past /> : hasBooking ? <Upcoming /> : <Empty />}
     </Screen>
   )
 }
@@ -43,7 +44,8 @@ function Upcoming() {
   const { invited } = otherBookings
   return (
     <>
-      <PhotoCard
+      {/* Once the game is over the day moves to Past */}
+      {state.game.stage !== 'finished' && <PhotoCard
         photo="champ"
         height={300}
         title={experiences[booking.experience].name}
@@ -52,13 +54,31 @@ function Upcoming() {
         tag={<Pill variant="glass" icon="clock">In {booking.daysToGo} days</Pill>}
         cornerTag={<Pill variant="yellow">Organiser</Pill>}
         onOpen={() => navigate(`/booking/${booking.id}`)}
-      />
+      />}
       <Section title="Invited by friends">
         <AnchorCard
           photo={invited.photo} title={invited.name} sub={invited.sub}
           aside={<Pill variant="mint" icon="check">Paid</Pill>}
         />
       </Section>
+    </>
+  )
+}
+
+function Past() {
+  const { state } = usePrototype()
+  const navigate = useNavigate()
+  const { archived } = otherBookings
+  const { one, two } = scores.final
+  return (
+    <>
+      {state.game.stage === 'finished' && (
+        <PastCard
+          photo="champ" title={experiences[booking.experience].name} when={booking.dateShort}
+          note={`${teams.one.name} won ${one}–${two}`} onOpen={() => navigate(`/results/${booking.id}`)}
+        />
+      )}
+      <PastCard archived photo={archived.photo} title={archived.name} when={archived.sub} note="Archived · photos deleted" />
     </>
   )
 }

@@ -39,3 +39,6 @@
 }
 
 .grouped-list .list-row__text { gap: 0; }
+
+.grouped-list--wide .list-row { gap: var(--space-16); }
+.list-row__small-arrow { display: flex; color: var(--grey); }

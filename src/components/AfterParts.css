@@ -1,0 +1,251 @@
+/* 440 of photo, with the panel hanging 28 below it (including the gap to what's next) */
+.result-hero { position: relative; height: 468px; flex-shrink: 0; }
+.result-hero__photo { width: 100%; height: 440px; object-fit: cover; }
+.result-hero__sticker { position: absolute; top: 0; left: 0; }
+
+.result-panel {
+  position: absolute;
+  top: 280px;
+  right: var(--space-16);
+  left: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--radius-24);
+}
+
+.result-panel__top { display: flex; align-items: center; gap: var(--space-16); }
+
+.result-panel__tile {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-8);
+  background: var(--ink);
+}
+
+.result-panel__sub { color: var(--ink-2); }
+.result-panel__team { display: flex; flex-direction: column; gap: var(--space-4); }
+.result-panel__score { display: flex; justify-content: space-between; }
+
+.photo-strip { display: block; width: 100%; }
+
+.photo-strip__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-12);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.share-card {
+  width: 300px;
+  overflow: hidden;
+  border-radius: var(--radius-24);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.share-card__photo { position: relative; height: 260px; }
+.share-card__photo > img { width: 100%; height: 100%; object-fit: cover; }
+.share-card__sticker { position: absolute; top: 0; left: 0; }
+
+.share-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: calc(var(--space-16) + var(--space-4)) var(--space-16) var(--space-16);
+}
+
+.share-card__stats { display: flex; gap: var(--fine-6); }
+
+.share-card__stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  padding: var(--space-8) var(--fine-10);
+  border-radius: var(--radius-12);
+  background: var(--on-yellow);
+}
+
+.share-card__caption { color: var(--ink-2); }
+.share-card__brand { display: flex; align-items: center; gap: var(--fine-6); }
+
+.gallery-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16); }
+.gallery-heading__sub { margin-top: var(--space-4); color: var(--grey); }
+
+.masonry { display: flex; gap: var(--space-8); }
+
+.masonry__column {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.masonry__photo {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-16);
+}
+
+.masonry__photo > img { width: 100%; height: 100%; object-fit: cover; }
+
+.masonry__photo > .pill {
+  position: absolute;
+  bottom: var(--fine-12);
+  left: var(--space-8);
+}
+
+.viewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: var(--fine-2);
+}
+
+.viewer__bar { display: flex; align-items: center; justify-content: space-between; }
+
+.viewer__button {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--glass-dark);
+  box-shadow: var(--glass-edge);
+}
+
+.viewer__photo {
+  position: relative;
+  min-height: 240px;
+  flex: 1;
+  margin: calc(var(--space-24) - var(--fine-2)) calc(-1 * var(--space-16)) calc(var(--space-16) + var(--fine-2));
+  touch-action: pan-y;
+}
+
+.viewer__photo > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.viewer__info {
+  display: flex;
+  align-items: center;
+  gap: var(--fine-12);
+  margin-bottom: var(--space-24);
+  padding: var(--fine-12);
+  border-radius: var(--radius-20);
+  background: var(--glass-dark);
+  box-shadow: var(--glass-edge);
+}
+
+.viewer__text { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.viewer__about { color: var(--dark-text); }
+
+/* A bigger area to tap than the heart itself */
+.viewer__like { display: flex; margin: calc(-1 * var(--fine-12)); padding: var(--fine-12); }
+.viewer__like[aria-pressed='true'] { color: var(--yellow); }
+
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.pick-grid__photo {
+  position: relative;
+  height: 117px;
+  overflow: hidden;
+  border-radius: var(--radius-8);
+}
+
+.pick-grid__photo > img { width: 100%; height: 100%; object-fit: cover; }
+
+.pick-grid__photo > .icon-tile,
+.pick-grid__empty {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+}
+
+.pick-grid__empty {
+  width: 24px;
+  height: 24px;
+  border: var(--fine-2) solid var(--white);
+  border-radius: var(--radius-full);
+  background: var(--on-yellow);
+}
+
+.upload-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+}
+
+.upload-progress__top { display: flex; justify-content: space-between; }
+
+.blurred { display: flex; flex-direction: column; gap: var(--space-8); }
+.blurred__row { overflow: hidden; }
+.blurred .thumb { filter: blur(8px); }
+
+.unlock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fine-12);
+  padding: var(--space-24) var(--space-16);
+  border-radius: var(--radius-24);
+  background: var(--butter);
+  text-align: center;
+}
+
+.unlock-card__text { color: var(--ink-2); }
+
+.days-badge {
+  display: flex;
+  width: 120px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.past-card {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+  border-radius: var(--radius-16);
+  background: var(--soft);
+  color: var(--ink);
+  text-align: left;
+}
+
+.past-card__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.past-card__when,
+.past-card--archived,
+.past-card--archived .pill { color: var(--grey); }
+.past-card--archived .thumb { opacity: 0.5; }

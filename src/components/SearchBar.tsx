@@ -30,6 +30,16 @@ export function SearchInput({ inputRef, aside, ...input }: InputProps) {
   )
 }
 
+/** Plain grey version, not filled in yet. */
+export function QuietSearch({ placeholder }: { placeholder: string }) {
+  return (
+    <label className="search-bar search-bar--input search-bar--quiet">
+      <Icon name="search" />
+      <input className="search-bar__input" aria-label={placeholder} placeholder={placeholder} />
+    </label>
+  )
+}
+
 /** What was searched for, at the top of the results. */
 export function SearchSummary({ title, sub, onClick }: { title: string; sub: string; onClick: () => void }) {
   return (

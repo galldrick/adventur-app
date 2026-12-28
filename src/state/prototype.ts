@@ -1,3 +1,4 @@
+import type { PhotoName } from '../components/images'
 import type { ExperienceId, TierId } from '../data/experiences'
 
 export type DayType = 'daytime' | 'night' | 'teams' | 'surprise'
@@ -50,7 +51,15 @@ export type PrototypeState = {
     proof?: string
     /** The photo submitted for the lunch challenge. */
     lunchPhoto?: string
+    /** Photos added to the gallery afterwards. */
+    uploads?: PhotoName[]
+    /** The numbers of the photos given a heart. */
+    liked?: number[]
   }
+  /** What was changed on Edit profile. */
+  profile?: { name?: string; phone?: string; photo?: string }
+  /** Notification switches that were changed. */
+  alerts?: Record<string, boolean>
 }
 
 export const startingFilters: Filters = {

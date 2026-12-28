@@ -1,5 +1,11 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { PhoneFrame } from './components/PhoneFrame'
+import { FinalResults } from './screens/after/FinalResults'
+import { Gallery } from './screens/after/Gallery'
+import { GalleryReminder } from './screens/after/GalleryReminder'
+import { ShareResults } from './screens/after/ShareResults'
+import { UploadPhotos } from './screens/after/UploadPhotos'
+import { ViewPhoto } from './screens/after/ViewPhoto'
 import { BookCheck } from './screens/booking/BookCheck'
 import { BookDate } from './screens/booking/BookDate'
 import { Booked } from './screens/booking/Booked'
@@ -49,6 +55,12 @@ import { Scoreboard } from './screens/live/Scoreboard'
 import { Spectator } from './screens/live/Spectator'
 import { Submitted } from './screens/live/Submitted'
 import { NotBuiltYet } from './screens/NotBuiltYet'
+import { Account } from './screens/profile/Account'
+import { EditProfile } from './screens/profile/EditProfile'
+import { Help } from './screens/profile/Help'
+import { NotificationSettings } from './screens/profile/NotificationSettings'
+import { PaymentMethods } from './screens/profile/PaymentMethods'
+import { Profile } from './screens/profile/Profile'
 import { AddGroup } from './screens/organiser/AddGroup'
 import { BookingDetail } from './screens/organiser/BookingDetail'
 import { Bookings } from './screens/organiser/Bookings'
@@ -131,6 +143,20 @@ export function App() {
             <Route path="/game/watch" element={<Spectator />} />
             <Route path="/game/handover" element={<Handover />} />
             <Route path="/game/end" element={<EndEvent />} />
+
+            <Route path="/results/:bookingId" element={<FinalResults />} />
+            <Route path="/results/:bookingId/share" element={<ShareResults />} />
+            <Route path="/gallery/:bookingId" element={<Gallery />} />
+            <Route path="/gallery/:bookingId/upload" element={<UploadPhotos />} />
+            <Route path="/gallery/:bookingId/reminder" element={<GalleryReminder />} />
+            <Route path="/gallery/:bookingId/:photo" element={<ViewPhoto />} />
+
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/edit" element={<EditProfile />} />
+            <Route path="/profile/payment" element={<PaymentMethods />} />
+            <Route path="/profile/notifications" element={<NotificationSettings />} />
+            <Route path="/profile/account" element={<Account />} />
+            <Route path="/help" element={<Help />} />
 
             <Route path="/components" element={<ComponentsPage />} />
             <Route path="/proto" element={<PrototypeMenu />} />

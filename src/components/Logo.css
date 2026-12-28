@@ -12,3 +12,5 @@
   font-size: calc(var(--logo-size) * 0.6);
   line-height: 1;
 }
+
+.logo--dark { background: var(--ink); color: var(--yellow); }

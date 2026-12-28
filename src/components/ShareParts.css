@@ -41,3 +41,7 @@
   height: 56px;
   border-radius: var(--radius-full);
 }
+
+.share-apps--small { gap: var(--fine-12); }
+.share-apps--small .share-apps__app { gap: var(--fine-6); }
+.share-apps--small .share-apps__circle { width: 52px; height: 52px; }

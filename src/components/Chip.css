@@ -13,6 +13,7 @@
 }
 
 .chip--with-icon { padding-left: var(--fine-12); }
+.chip--small { height: 36px; padding: 0 calc(var(--fine-12) + var(--fine-2)); }
 .chip--active { background: var(--ink); color: var(--white); }
 
 /* A row of chips that scrolls off the edge of the screen */
